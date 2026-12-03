@@ -1,0 +1,61 @@
+MIT License
+
+Copyright (c) 2026 The Boerenschroom Project
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Repository content notes:
+
+- `src/`, `scripts/`: MIT license (above).
+- `docs/`, `data/`, README/CREDITS files: Creative Commons
+  Attribution-ShareAlike 4.0 (CC BY-SA 4.0).
+- Historical game components (c. 1840–1942; anonymous authors, published
+  more than 70 years ago): the rules texts, card art and prints are in the
+  public domain. Game mechanics as such are not copyrightable. This
+  reconstruction transcribes, translates and simulates them freely.
+- Later editions (1965, 1984): the mechanics remain free, but the literal
+  rules texts and card art of those years may still be protected (roughly
+  until 2035+ for anonymous works: 70 years after publication). The project
+  reproduces them only as short, credited research transcriptions and
+  translations (quotation right, Art. 15a of the Dutch Copyright Act), and
+  removes any such item on the rights holder's request.
+- Redrawn card plates ("Buren" deck) and UI engravings: project artwork,
+  made after the unlabelled c. 1890 lithograph sheet (AI-assisted), offered
+  under CC BY-SA 4.0 together with the docs.
+- Photographs of the surviving sets (25 images embedded in the
+  rights-cleared gallery and the hall screens; a further 30 are withheld
+  pending rights-holder consent — see docs/graft-registry.md) are NOT ours
+  to license: they remain © their museums,
+  archives and photographers — Fred Horn, Jan van Delden, Eddy Raymann,
+  Mijndert Anker, VIVES SpellenLab, Museum De Lakenhal, Kasteelmuseum Slot
+  Zuylen, Museum Havezate Mensinge (Roden), and private collections (see CREDITS.md
+  for the full per-image matrix). They are embedded at modest resolution
+  with full credit, strictly for non-commercial research and education.
+  A rights holder who wants an image removed gets it removed: open a
+  repository issue or write to the maintainer — no objections, no fuss.
+- Quotations from Fred Horn, "The First 'Protest' Game Boerenschroom",
+  AGPI Quarterly Vol. 8 No. 1 (Spring 2024), pp. 22-25 (including the two
+  article figures), are cited for research purposes under the Dutch
+  quotation right (Art. 15a Auteurswet) with attribution to the author and
+  the Association for Games & Puzzles International. Courtesy notification
+  to the author is planned; removal on request.
+- This project is a fan-made museum study, not affiliated with, endorsed
+  by, or connected to any of the museums, archives or rights holders above.
