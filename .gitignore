@@ -1,0 +1,15 @@
+# build toolchain (terser) — not part of the site
+node_modules/
+
+# local artifacts
+*.log
+.DS_Store
+Thumbs.db
+
+# editor / OS noise
+*~
+
+# intermediate build output & rights staging — never committed, never public
+build/
+__pycache__/
+data/graft/
