@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boerenschroom — the first protest game (ca. 1840)</title>
+<style>
+  :root {
+    --paper: #f4ecdb;
+    --ink:   #2b2520;
+    --seal:  #8e3b2f;
+    --line:  #a89a7e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper);
+    background-image: radial-gradient(rgba(43,37,32,.05) 1px, transparent 1px);
+    background-size: 6px 6px;
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  .plate {
+    width: min(92vw, 560px);
+    padding: 44px 36px 32px;
+    border: 1px solid var(--line);
+    outline: 3px double var(--line);
+    outline-offset: 6px;
+    background: rgba(255,252,244,.55);
+    text-align: center;
+  }
+  .orn { letter-spacing: .6em; color: var(--seal); font-size: 13px; }
+  h1 {
+    margin: 14px 0 4px; font-size: clamp(30px, 6vw, 44px);
+    font-weight: 700; letter-spacing: .04em;
+  }
+  .sub { font-style: italic; opacity: .85; margin: 0 0 4px; }
+  .sub2 { font-size: 13px; opacity: .7; margin: 0 0 26px; }
+  .btns { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  a.btn {
+    display: block; width: min(100%, 300px); padding: 13px 18px;
+    text-decoration: none; color: var(--ink);
+    border: 1px solid var(--ink); background: transparent;
+    font-size: 16px; letter-spacing: .12em; text-transform: uppercase;
+    transition: background .15s, color .15s;
+  }
+  a.btn:hover { background: var(--ink); color: var(--paper); }
+  a.btn.primary { background: var(--seal); border-color: var(--seal); color: #fff; }
+  a.btn.primary:hover { background: #743026; }
+  .foot {
+    margin-top: 26px; font-size: 12px; opacity: .65; line-height: 1.6;
+  }
+  .foot b { color: var(--seal); }
+</style>
+</head>
+<body>
+  <main class="plate">
+    <div class="orn">B · S</div>
+    <h1>Boerenschroom</h1>
+    <p class="sub">The first “protest” game — Netherlands, ca.&nbsp;1840</p>
+    <p class="sub2">Digital reconstruction · 8 playable editions · Monte-Carlo lab<br>
+       Цифровая реконструкция · восемь играбельных изданий · 1840 → 1965</p>
+    <div class="btns">
+      <a class="btn primary" href="./index.html">Play · Играть · Spelen</a>
+      <a class="btn" href="./docs/dossier/index.html">Research dossier</a>
+    </div>
+    <p class="foot">release <b>v1.4.4</b> · code MIT · docs &amp; data CC BY-SA 4.0<br>
+       historical artwork (ca.&nbsp;1840): public domain</p>
+  </main>
+</body>
+</html>
