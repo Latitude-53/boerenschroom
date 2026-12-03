@@ -1,0 +1,111 @@
+# Workflow for the ZIP-in-repo release flow.
+# The repo root carries Boerenschroom_v1.4.4_clean-public.zip (the rights-cleared
+# export). CI unpacks it, rebuilds index.html from the clean sources, verifies
+# the rights tripwire and publishes to GitHub Pages. Pages is enabled
+# automatically on the first green run - no manual settings needed.
+
+name: Build & deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.zip.outputs.found }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Locate the release zip
+        id: zip
+        run: |
+          Z=$(ls Boerenschroom_v*.zip 2>/dev/null | head -1)
+          if [ -n "$Z" ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "release zip: $Z"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "no Boerenschroom_v*.zip in the repo root yet - upload the clean-public zip to trigger the release build"
+          fi
+
+      - name: Unpack the release zip
+        if: steps.zip.outputs.found == 'true'
+        run: |
+          mkdir -p src_tree
+          Z=$(ls Boerenschroom_v*.zip | head -1)
+          unzip -q "$Z" -d src_tree
+          shopt -s dotglob nullglob
+          mv src_tree/boerenschroom-public/* src_tree/
+          rmdir src_tree/boerenschroom-public
+          echo "unpacked tree:" && ls src_tree
+
+      - uses: actions/setup-python@v5
+        if: steps.zip.outputs.found == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Minifiers (rjsmin/rcssmin required, terser optional)
+        if: steps.zip.outputs.found == 'true'
+        working-directory: src_tree
+        run: |
+          pip install rjsmin rcssmin
+          npm install --no-save terser --silent || echo "terser unavailable - rjsmin fallback keeps the build valid"
+
+      # The zip carries the rights-cleared gallery module,
+      # so a plain build reproduces the clean index.html with no flags.
+      - name: Build single file
+        if: steps.zip.outputs.found == 'true'
+        working-directory: src_tree
+        run: python3 scripts/build_singlefile.py
+
+      - name: Verify the build (release tripwire)
+        if: steps.zip.outputs.found == 'true'
+        working-directory: src_tree
+        run: |
+          test -s index.html
+          grep -q "rights-cleared gallery" index.html
+          SIZE=$(stat -c%s index.html)
+          echo "index.html: $SIZE bytes"
+          test "$SIZE" -gt 1000000 && test "$SIZE" -lt 3000000
+
+      - name: Stage site (entry file + landing + dossier + social image)
+        if: steps.zip.outputs.found == 'true'
+        run: |
+          mkdir -p site/docs
+          cp src_tree/index.html site/index.html
+          cp src_tree/landing.html site/landing.html
+          cp src_tree/og-image.jpg site/og-image.jpg
+          cp -r src_tree/docs/dossier site/docs/dossier
+
+      - uses: actions/configure-pages@v5
+        if: steps.zip.outputs.found == 'true'
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.zip.outputs.found == 'true'
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
