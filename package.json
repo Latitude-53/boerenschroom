@@ -1,0 +1,9 @@
+{
+  "name": "boerenschroom",
+  "version": "1.4.4",
+  "private": true,
+  "description": "Museum-grade digital reconstruction of the Dutch tax-satire game Boerenschroom (c. 1840). Build toolchain only — the site itself is a dependency-free single HTML file.",
+  "devDependencies": {
+    "terser": "^5.31.0"
+  }
+}

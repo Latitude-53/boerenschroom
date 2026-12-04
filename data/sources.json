@@ -1,0 +1,389 @@
+{
+  "_meta": {
+    "title": "Boerenschroom — registry of sources",
+    "version": "0.7",
+    "updated": "2026-11-19",
+    "fields": {
+      "id": "stable short id",
+      "title": "full title / description",
+      "type": "article | wiki | museum | collector | commons | pdf | print | web | local_scan",
+      "lang": "language of the source",
+      "url": "link (null if print-only / local scan)",
+      "date": "date of the source itself or of the record",
+      "status": "verified | to_verify | local_scan",
+      "notes": "what this source contributes"
+    }
+  },
+  "sources": [
+    {
+      "id": "horn-agpi-2024",
+      "title": "Fred Horn, “The First ‘Protest’ Game Boerenschroom”, AGPI Quarterly, Vol. 8 No. 1, Spring 2024, pp. 22–25",
+      "type": "article",
+      "lang": "en",
+      "url": "https://www.gamesandpuzzles.org/",
+      "date": "2024 (Spring), Vol. 8 No. 1",
+      "status": "local_scan",
+      "notes": "KEY SOURCE. Rules translation Art. 1–6, editions overview (paper packet Gebr. Koster; wooden box late 19th c.; WWII edition by Van Goederen, Kortrijk; ‘Wat nood? Dobbelsteennood?’ die-cut sheet; 1980s facsimile), historical context, card rhymes. Exact online issue URL still to be found. Local scans of pp. 22–25 held by the project owner. NOTE: the translation now proven to deviate from the 1874 original in three major points (see docs/editions/koster-1874.md). UPDATE (1890 leaf): the translation matches the c. 1890 ‘Boerschroom’ leaf (Slot Zuylen) nearly verbatim in five places — Horn translated a late leaf of this family, not the 1874 booklet; sole divergence from both originals: tax names ‘Gemeentel./Excise’ vs ‘Geslacht/Gemaal’ (OQ-19; docs/editions/slot-zuylen-1890.md § 6)."
+    },
+    {
+      "id": "nl-wikipedia",
+      "title": "Wikipedia (NL), «Boerenschroom»",
+      "type": "wiki",
+      "lang": "nl",
+      "url": "https://nl.wikipedia.org/wiki/Boerenschroom",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "Game structure (2–8 players, 8 cards, 2 porcelain dice: B + 1,2,3 + 2 blanks; S + 4,5,6 + 2 blanks), card list No. 1–8, satirical card rhymes (Sijmen, Bartel, Burgemeester). Dating/publisher marked [[bron?]] — needs citation. UPDATE (1918 find): the uncited claim 'Jacob Wolf Spier & Söhne Bavaria' is substantiated — the 1918 set carries the 'J.W.S. & S. / BAVARIA' spear device on lid and rules leaf; EN-wiki: firm founded 1879 in Fürth by Jacob Wolf Spier, anglicized to Spear in the UK era."
+    },
+    {
+      "id": "spellenlab-44991",
+      "title": "Spellenlab (VIVES) speldatabase, record 44991 — Boerenschroom 1918, auteur 'Spear', bron 'Hongs', foto's: Jan van Delden",
+      "type": "collector",
+      "lang": "nl",
+      "url": "https://www.spellenlab.be/speldatabase/44991?q=Boerenschroom&p=1",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "BASIS OF EDITION STUDY No. 3. Verbatim description: 'Doos met alleen Bavaria lans. Op de onderzijde een plakkertje met nummer 17546. de 8 kaarten meten 12,8 x 17 cm. In de doos verder 2 blikken fichehouders doorsnede 6,3 cm en 2 houten dobbelstenen 1,5 cm.' 'Bavaria lans' decoded: the maker's device — a spear wrapped in a flag reading 'J.W.S. & S. / BAVARIA' — appears as the terminal ornament of the rules leaf and embossed on the lid (see user photos). Third original Dutch rules text transcribed (docs/editions/spear-spier-1918.md)."
+    },
+    {
+      "id": "user-photos-1918",
+      "title": "User-provided photographs: red lid with embossed silver title + Bavaria-spear device; box interior (2 tin ficheholders, 2 black wooden dice with B/S in white roundels); sheet of 8 cards; purple rules leaf",
+      "type": "local_scan",
+      "lang": "nl",
+      "url": null,
+      "date": "retrieved 2026-11-12",
+      "status": "local_scan",
+      "notes": "BASIS OF EDITION STUDY No. 3: the 1918 rules text and all 8 card texts transcribed in docs/editions/spear-spier-1918.md (crops: work/crops1918/, scripts/crop_1918.py). Photos held by the project owner; provenance to be documented (probably the record 44991 photos by Jan van Delden)."
+    },
+    {
+      "id": "collectie-groningen",
+      "title": "Collectie Groningen — “Speelkaarten van het spel Boerenschroom”",
+      "type": "museum",
+      "lang": "nl",
+      "url": "https://www.collectiegroningen.nl/collectie/speelkaarten-van-het-spel-boerenschroom~iydkI22BXpunpNmO2VIcjw",
+      "date": "retrieved 2026-11-12",
+      "status": "to_verify",
+      "notes": "Playing cards of the game in Groningen collections. Inventory numbers, images and license status to be checked."
+    },
+    {
+      "id": "groninger-museum-37780",
+      "title": "Groninger Museum, collectie-item 37780 — “Boerenschroom spel”",
+      "type": "museum",
+      "lang": "nl",
+      "url": "https://www.groningermuseum.nl/collectie/collectie-items/37780",
+      "date": "retrieved 2026-11-12",
+      "status": "to_verify",
+      "notes": "Box with lid inscribed “Boerenschroom” above two heads; 8 cards, 2 dice, manual. Dating and license to be checked."
+    },
+    {
+      "id": "commons-30089",
+      "title": "Wikimedia Commons — Spel “BOERENSCHROOM” in rode doos, acht kaarten, dobbelsteen en fiche, objectnr. 30089",
+      "type": "commons",
+      "lang": "nl",
+      "url": "https://commons.wikimedia.org/wiki/File:Spel_%E2%80%9CBOERENSCHROOM%E2%80%9D_in_rode_doos_acht_kaarten,_dobbelsteen_en_fiche,_objectnr_30089.JPG",
+      "date": "retrieved 2026-11-12",
+      "status": "to_verify",
+      "notes": "Red box with silver print, 8 multicoloured cards, TWO BLACK DICE, one red token — a configuration differing from the porcelain-dice editions; possibly a separate publisher. File license to be checked per-file."
+    },
+    {
+      "id": "spellenlab-36493",
+      "title": "Spellenlab (BE) speldatabase, record 36493 — Boerenschroom",
+      "type": "collector",
+      "lang": "nl",
+      "url": "https://www.spellenlab.be/speldatabase/36493?q=D&p=98",
+      "date": "retrieved 2026-11-12",
+      "status": "to_verify",
+      "notes": "Belgian game database entry: played with tokens and two special dice with letters B and S on each die — variant component reading worth verifying (conflicts with nl-wiki one-letter-per-die description; OQ-17)."
+    },
+    {
+      "id": "jac-percepteur-2013",
+      "title": "Jeux Anciens de Collection — “LE JEU DU PERCEPTEUR, ou les cauchemars du laboureur”",
+      "type": "collector",
+      "lang": "fr",
+      "url": "https://www.jeuxanciensdecollection.com/article-le-jeu-du-percepteur-ou-les-cauchemars-du-laboureur-115945464.html",
+      "date": "2013-03-16",
+      "status": "to_verify",
+      "notes": "French variant created by the house A. LION fils; uses 8 illustrated boards/cards (comparison with a 5-card game needs verification); derived from the Jeu du Cheval Blanc. Photos of box (27×41 cm) and components."
+    },
+    {
+      "id": "jac-md-page",
+      "title": "Jeux Anciens de Collection — “Jeux M.D.: lotos et grands jeux de société” (section on Jeu du Percepteur)",
+      "type": "collector",
+      "lang": "fr",
+      "url": "https://www.jeuxanciensdecollection.com/pages/Les_jeux_MAUCLAIR_DACIER_MD_-4487130.html",
+      "date": "retrieved 2026-11-12",
+      "status": "to_verify",
+      "notes": "“…le jeu du percepteur (ou cauchemars du laboureur) est un jeu de banque dérivé du jeu du cheval blanc; il comprend 8 cartons et 8 dés…” — confirms 8 cards + 8 dice configuration."
+    },
+    {
+      "id": "levieuxpapier-429",
+      "title": "Le Vieux Papier, № 429 (juillet 2018) — “Tableaux et cartons illustrés nécessaires à…” (PDF)",
+      "type": "pdf",
+      "lang": "fr",
+      "url": "https://www.levieuxpapier-asso.org/wp-content/uploads/2019/08/LVP-n%C2%B0-429-JUILLET-2018-TABLEAUX-ET-CARTONS-ILLUSTRE%C2%B4S.pdf",
+      "date": "2018-07",
+      "status": "to_verify",
+      "notes": "Mentions «Jeu du percepteur ou les cauchemars du laboureur», publisher A. Lion Fils, drawings by Bernard Coudert. Print run details of the boards to be extracted."
+    },
+    {
+      "id": "lakenhal-5624-or-5824",
+      "title": "Museum De Lakenhal (Leiden) — Boerenschroomspel, inv. 5824 (museum page verified)",
+      "type": "museum",
+      "lang": "en",
+      "url": "https://www.lakenhal.nl/en/collection/5824",
+      "date": "page retrieved 2026-11-12; object dating per museum: 'tweede helft 19de eeuw'",
+      "status": "verified",
+      "notes": "MUSEUM PAGE VERIFIED 12.11.2026, verbatim fields: Maker 'H.G. Koster C. JZN.'; Dating 'tweede helft 19de eeuw' (search snippet range: 1850–1899); Signing 'voorzijde, midden onderaan: H.G. Koster. C.Jzn. Amsterdam'; papier/karton, gelithografeerd, geplakt; 50 x 135 x 191 mm; acquisition 1953, geschenk; lid litho with two conversing farmers; reglement + 8 cards (No 1 advokaat … No 6 boerenschroom rijks ontvanger … No 7/8 boer); images NOT available (copyright); not on display. Resolves OQ-14 at museum level: the museum names NO exact year — '1874' comes from the secondary database record, '1854/5624' from Horn. No '1874' anywhere on the page."
+    },
+    {
+      "id": "vlaams-speelkaartenmuseum",
+      "title": "Vlaams Speelkaartenmuseum — WWII edition by Van Goederen, Kortrijk (ex-collection Fred Horn)",
+      "type": "museum",
+      "lang": "nl",
+      "url": null,
+      "date": "1940–1945 (object); ref. in Horn 2024, p. 23",
+      "status": "to_verify",
+      "notes": "Wartime edition: no box of material, cards in a paper cover, dice sold separately (photo of self-made cardboard dice in Horn 2024). Museum record to be located. Note: Horn places the museum in Brugge; the museum is known in Turnhout — verify."
+    },
+    {
+      "id": "commons-category",
+      "title": "Wikimedia Commons — category “Boerenschroom (game)”",
+      "type": "commons",
+      "lang": "nl",
+      "url": "https://commons.wikimedia.org/wiki/Category:Boerenschroom_(game)",
+      "date": "retrieved 2026-11-12",
+      "status": "to_verify",
+      "notes": "Media category referenced by nl-wiki; exact category name and file list to be checked."
+    },
+    {
+      "id": "db-record-koster-1874",
+      "title": "Spellenlab (VIVES) speldatabase, record 45235 — Boerenschroom 1874, auteur Koster, bron “Hongs” [likely Horns]",
+      "type": "collector",
+      "lang": "nl",
+      "url": "https://www.spellenlab.be/speldatabase/45235?q=Boerenschroom&p=1",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "Record confirmed by page fetch: 1874; Auteur: Koster; “Gesigneerd H.G. Koster. C.Jzn. Amsterdam”; “Collectie Museum De Lakenhal, Leiden (5824)”. Database identified as Spellenlab (Hogeschool VIVES, Brugge). THIS RECORD LED TO THE TRANSCRIPTION OF THE 1874 RULEBOOK. NB: museum page (12.11.2026) itself dates the copy only 'tweede helft 19de eeuw' — 1874 remains a working hypothesis (see lakenhal-5624-or-5824)."
+    },
+    {
+      "id": "spellenlab-44324",
+      "title": "Spellenlab (VIVES) speldatabase, record 44324 — Boerenschroom c. 1890, collectie Kasteelmuseum Slot Zuylen, foto’s: Fred Horn",
+      "type": "collector",
+      "lang": "nl",
+      "url": "https://www.spellenlab.be/speldatabase/44324?q=D&p=102",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "BASIS OF EDITION STUDY No. 2. Record: Auteur Onbekend, bron ‘Hongs’. Omschrijving: ‘Met boven de spelregels de titel Boerschroom. Vergelijk ook Index Nr 6673 met op de spelregels de titel Boerenschroom’ (owner’s copy of the page reads 8831 — OQ-20). Four photos by Fred Horn: framed lid, complete set in wooden box, fan of 8 cards, rules leaf. They enabled full transcription of the c. 1890 rules leaf and all 8 cards (docs/editions/slot-zuylen-1890.md). Photo rights: Kasteelmuseum Slot Zuylen / F. Horn — cite, do not republish. UPDATE (2026-11-19): the owner supplied a high-resolution set of the same record’s photos — framed lid and rules leaf (same shots at 2× resolution) plus two close-up strips (cards № 1–4 and № 5–8 with the porcelain B/S dice). The leaf’s typographic fingerprint matches verbatim (jeder, doppelsteenen, danis, en Niet, mit, beede, Wannneer, aangekondigt, betaald) — same printing. The strips resolve the checklist items: pips № 3/4, «kameraadje», «Mocht ik hen», header «(Boerenschroom)», «Bart.,» rows, № 2 «een fooi», № 5 «opcent». Strips added to the gallery as sz-cards-14 / sz-cards-58."
+    },
+    {
+      "id": "de-standaard-1874-11-21",
+      "title": "De Standaard (Amsterdam), advertisement 21.11.1874 — Henry Koster Sinterklaas gift packages",
+      "type": "print",
+      "lang": "nl",
+      "url": null,
+      "date": "1874-11-21",
+      "status": "local_scan",
+      "notes": "Advertises Sinterklaaspakket (f 2.50) with “fornuis of spel” (stove or game), picture books, goose board, dice etc., sold by HENRY KOSTER, Nieuwendijk H 20 / Stillesteeg G 87, mail orders accepted. Does not name Boerenschroom, but confirms the Amsterdam game-dealer Koster active in 1874. Full-text search on Delpher for Koster + Boerenschroom pending."
+    },
+    {
+      "id": "koster-1874-photos",
+      "title": "User-provided photographs: box, rule booklet (Art. 1–6), card fan — H. G. Koster C.J. Zn., Amsterdam",
+      "type": "local_scan",
+      "lang": "nl",
+      "url": null,
+      "date": "retrieved 2026-11-12",
+      "status": "local_scan",
+      "notes": "BASIS OF EDITION STUDY No. 1: first original Dutch rules text transcribed in docs/editions/koster-1874.md. Photos held by the project owner; provenance (auction? museum?) to be documented."
+    },
+    {
+      "id": "spellenlab-34287",
+      "title": "Spellenlab (VIVES) speldatabase, record 34287 — Boerenschroom Spel, 1915, auteur Onbekend, bron 'Hongs'",
+      "type": "collector",
+      "lang": "nl",
+      "url": "https://www.spellenlab.be/speldatabase/34287?q=Boerenschroom&p=2",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "BASIS OF EDITION STUDY No. 4. Omschrijving verbatim: 'Tekening op het deksel waarschijnlijk van Daan Hoeksema. Bij dit spel is het dekseltje wel van Boerenschroom, maar de kaarten zijn van Klok & Hamer (de bovenste kaart toont de Herberg), en horen derhalve niet bij het doosje. Ook de 5 aanwezige stenen suggereren een Klok & Hamer spel (3 ontbreken er dan nog). Mogelijk is de grotere steen wel van Boerenschroom.' NB: 'Klok & Hamer' here = the GAME (nl. name of the Bell-and-Hammer family), not a publisher. Fourth original Dutch rules text transcribed from the leaf inside (docs/editions/spellenlab-34287-1915.md)."
+    },
+    {
+      "id": "user-photos-1915",
+      "title": "User-provided photographs: Jugendstil lid (Nº 6 BOERENSCHROOM / NEDERLANDSCH FABRIKAAT, chase frieze); box interior with foreign Klok en Hamer cards + 6 dice; rules leaf 'Boerenschroom.'",
+      "type": "local_scan",
+      "lang": "nl",
+      "url": null,
+      "date": "retrieved 2026-11-12",
+      "status": "local_scan",
+      "notes": "BASIS OF EDITION STUDY No. 4: full leaf transcription in docs/editions/spellenlab-34287-1915.md § 2; reading crops in crops/ (scripts/crop_rules.py). Photos held by the project owner."
+    },
+    {
+      "id": "spellenlab-17789",
+      "title": "Spellenlab (VIVES) speldatabase, record 17789 — Boerenschroom 1965, publisher Egel-Spelen, bron 'Hongs, Spellenlab', herkomst: schenking Fred Horn",
+      "type": "collector",
+      "lang": "nl",
+      "url": "https://www.spellenlab.be/speldatabase/17789",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "Fetch: Publisher Egel-Spelen; land van oorsprong Nederland; 2–6 spelers, 16'–45', vanaf 9 à 12j; foto's: Wilma's Spellen en Puzzels; herkomst: schenking Fred Horn. Closes the chronology at 1965; Egel-Spelen = Dutch budget games publisher active 1963–1965 (LastDodo/Marktplaats)."
+    },
+    {
+      "id": "jouetsanciens-le-percepteur",
+      "title": "Jouets Anciens (fr) — Claude Lamboley, “Le Percepteur / Les cauchemars du laboureur”",
+      "type": "web",
+      "lang": "fr",
+      "url": "https://www.jouetsanciens.fr/le-percepteur/",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "French twin of Boerenschroom, variant of Jeu du Cheval blanc (Cloche et Marteau): 8 cards — percepteur, maire, secrétaire du maire, avocat, greffier, garde champêtre, 2 farmers Martin & Simon; 6 numbered dice + 2 letter dice M (Martin) / S (Simon) — the same trick as our B/S = Bartel/Sijmen; publisher A. Lion ca. 1880, reprints Watilliaux (from 1885), Simonin-Cuny, Mauclair & Dacier; art by Bernard Coudert; cover Grandjean & Gascard; CARDS PRINTED BY ELLERMAN, HARMS & CO, AMSTERDAM. Complements jac-percepteur-2013 and jac-md-page in this registry."
+    },
+    {
+      "id": "rijksmuseum-koster-bookshop",
+      "title": "Rijksmuseum — 'Gezicht op de boekhandel Laurens Janzoon Koster, voorheen H.G. Koster & Zoon, te Amsterdam' (anonymous, 1876–1887)",
+      "type": "museum",
+      "lang": "nl",
+      "url": "https://www.rijksmuseum.nl/en/collection/object/Gezicht-op-de-boekhandel-Laurens-Janzoon-Koster-voorheen-HG-Koster-Zoon-te-Amsterdam--20011aada8edef790187ce9ebb81db94",
+      "date": "drawing 1876–1887; retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "Lithograph in blue, 428 × 346 mm; shop at Nieuwendijk, hoek Oudebrugsteeg; printer 'Koster & Zoon, H.G.' Amsterdam; firm later taken over by Laurens Janzoon Koster. Anchors the Amsterdam Koster firm (publisher of the Lakenhal 5824 copy) in the 1870s–1880s."
+    },
+    {
+      "id": "klok-en-hamer-family",
+      "title": "Klok en hamer (= Schimmelspel): nl.wikipedia + Rijksmuseum board 1824 + Groninger Museum cards",
+      "type": "wiki",
+      "lang": "nl",
+      "url": "https://nl.wikipedia.org/wiki/Klok_en_hamer",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "FAMILY CONTEXT: 'Klok en hamer of Schimmelspel' — popular early 20th c.; base set 5 cards + 120 fiches; Rijksmuseum board 'Klok- en Hamer-spel of Schimmelspel, 1824'; Groninger Museum cards with DE/FR/EN inscriptions (= international Bell-and-Hammer family). Explains the foreign cards/dice in the 1915 hybrid box (34287): 'Klok & Hamer' in the Spellenlab description is a game name, not a publisher."
+    },
+    {
+      "id": "daan-hoeksema-bio",
+      "title": "Daan (Daniël) Hoeksema, 11.04.1879 Oldekerk — 04.01.1935 Amsterdam (nl.wikipedia, RKD 92701, Lexicon van de jeugdliteratuur)",
+      "type": "wiki",
+      "lang": "nl",
+      "url": "https://nl.wikipedia.org/wiki/Daan_Hoeksema",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "Illustrator, comic and advertising artist; studied Groningen (Minerva), Amsterdam kunstnijverheidsschool 1901–1904 + Akademie evening class 1903–1904; famous for children's book illustration since 1908; worked for Douwe Egberts, De Betuwe, Nederlandsche Spaarkas. Supports the 1905–1915 window for the 34287 lid ('waarschijnlijk van Daan Hoeksema' per record)."
+    },
+    {
+      "id": "spellenlab-corpus-scan",
+      "title": "Spellenlab speldatabase — full corpus scan 'boerenschroom', 35 records (IDs 42509, 43998, 43997, 45235, 44324, 41595, 34287, 44991, 33851, 34831, 20708, 44496, 19845, 31924, 18234, 37957, 36493, 36313, 49762, 17308, 50565, 17789, 21289, 51032, 49763, 49764, 49765, 47765, ...)",
+      "type": "collector",
+      "lang": "nl",
+      "url": "https://www.spellenlab.be/speldatabase?name=boerenschroom&sort=year_desc",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "FIND No. 7. Complete search output (35 records) captured via browser automation. Key new records: 45235 = the Lakenhal 5824 copy dated '1874' by HONGS ('Gesigneerd H.G. Koster. C.Jzn. Amsterdam. Collectie Museum De Lakenhal, Leiden (5824)'); 36493/36313 = 1880 D. Blazer & Metz Rotterdam ('Zogenaamd Belastingspel'; 'belastingstelsel van Appelius uit 1821'; 'Het oorspronkelijke spel dateert uit circa 1840'; imprint 'DB & M R, No 1820'); 37957 = 1900 De Bijenkorf; 44496 = 1930 Spear 'Nieuwe Uitgave'; 19845/31924 = 1925 'Perry's Boerenschroom'; 20708 = 1942 'Oud Hollands Kansspel voor Jong en Oud' Gebr. Coster; 50565 = 1984 Ministerie van Financieën Den Haag; 49762/17308 = 1984 Megaprint; 51032 = undated H.G. Koster (schenking Eric van Waarden); 21289/49763/49764 = 'drie kistjes' (one schenking Fred Horn)."
+    },
+    {
+      "id": "blazer-metz-1880",
+      "title": "Spellenlab 36493 & 36313 — Boerenschroom, 1880, D. Blazer & Metz, Rotterdam",
+      "type": "collector",
+      "lang": "nl",
+      "url": "https://www.spellenlab.be/speldatabase/36493",
+      "date": "1880",
+      "status": "verified",
+      "notes": "EARLIEST DATED PUBLISHER EDITION after the 1874 Koster. Record text: 'Zogenaamd \"Belastingspel\". Het spel houdt verband met het nieuwe belastingstelsel van Appelius uit 1821... de boeren daartegen protesteerden vanwege een hoeveelheid misoogsten... Het spel wordt gespeeld met fiches en twee bijzondere dobbelstenen: op elke dobbelsteen bevindt zich een letter B en een S. De verliezer moet aan de rijksontvanger betalen. Het oorspronkelijke spel dateert uit circa 1840. Opdruk DB & M R, No 1820. D. Blazer & Metz Rotterdam.' Confirms the Appelius/1821 context independently of the French article; dice described as carrying B AND S on each die (differs from split layout — engine variant 'dual')."
+    },
+    {
+      "id": "delpher-1884-noordbrabant",
+      "title": "Provinciale Noordbrabantsche en 's Hertogenbosche Courant, 23.09.1884 (No. 112) and 25.09.1884 (No. 113) — 'boerenschroom' full-text hits",
+      "type": "print",
+      "lang": "nl",
+      "url": "https://www.delpher.nl/nl/kranten/results?query=boerenschroom",
+      "date": "1884-09-23/25",
+      "status": "to_verify",
+      "notes": "FIND No. 7: first 19th-century newspaper attestations located via Delpher (full-text index). Context of the mentions not yet read (search page needs JS; article pages to be opened and transcribed). Evidence that the game was publicly known in the Netherlands by 1884."
+    },
+    {
+      "id": "delpher-1911-noorden",
+      "title": "Nieuwsblad van het Noorden, 07.10.1911, p. 16 — retail ad of C. Rum & Co: 'Lotto-, Boerenschroom- en Klok- en Hamerspellen'",
+      "type": "print",
+      "lang": "nl",
+      "url": "https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:010666777:mpeg21:p016",
+      "date": "1911-10-07",
+      "status": "verified",
+      "notes": "Retail evidence: Boerenschroom sold off-the-shelf alongside Lotto and Klok-en-Hamer games in Groningen."
+    },
+    {
+      "id": "delpher-1932-tilburg",
+      "title": "Nieuwe Tilburgsche Courant, 26.11.1932, p. 11 — 'gewone gezellige spelletjes als Halma, wedren, voetbalspel, kwartet, boerenschroom en al die min of meer ouderwetsche gezelschapspelletjes'",
+      "type": "print",
+      "lang": "nl",
+      "url": "https://www.delpher.nl/nl/kranten/view?coll=ddd&identifier=ddd:010236592:mpeg21:p011",
+      "date": "1932-11-26",
+      "status": "verified",
+      "notes": "Cultural evidence: by 1932 the game counts as 'old-fashioned' — consistent with a mid-19th-century origin."
+    },
+    {
+      "id": "hoogeland-08563",
+      "title": "Openluchtmuseum Het Hoogeland (Collectie Groningen), object 08563 — 'Speelkaarten van het spel Boerenschroom', cards A–H incl. 'G 7. Boer Bartel', 'H 8. Boer Sijmen'",
+      "type": "museum",
+      "lang": "nl",
+      "url": "https://www.collectiegroningen.nl/collectie/speelkaarten-van-het-spel-boerenschroom~iydkI22BXpunpNmO2VIcjw",
+      "date": "object 1900–1950; text: 'Het oorspronkelijke spel dateert uit ±1840'",
+      "status": "verified",
+      "notes": "DICE LAYOUT CONFIRMED for the split model (OQ-17): 'de ene dobbelsteen heeft op één vlak de letter B en vlakken met 1, 2 en 3 ogen. De twee overige vlakken zijn blanco en worden in het spel een niet genoemd. De andere dobbelsteen heeft één vlak met de letter S, vlakken met 4, 5 en 6 ogen en ook twee lege vlakken.' Porcelain dice. 'Wat er volgens de spelregels moet gebeuren... staat ook op de kaarten afgedrukt.'"
+    },
+    {
+      "id": "zuiderzee-9350",
+      "title": "Zuiderzeemuseum Enkhuizen, object 9350 — Gezelschapsspel 'Boerenschroom' (niet compleet)",
+      "type": "museum",
+      "lang": "nl",
+      "url": "https://www.zuiderzeecollectie.nl/object/collect/Zuiderzee_museum-9350",
+      "date": "1850–1950 (museum range); aankoop 16.04.1958, Andijk",
+      "status": "verified",
+      "notes": "'Spel (niet compleet) in houten doosje met twee vakken, bevattende twee grote en vijf kleine werpstenen en 8 speelkaarten 1 t/m 8... schuifdeksel met... twee boeren en het woord Boerenschroom.' The 2 large + 5 small dice set matches the Klok-en-Hamer dice pattern (cf. the 1915 hybrid box). Third museum holding established."
+    },
+    {
+      "id": "rotterdam-30089",
+      "title": "Museum Rotterdam, object 30089 — Spel 'BOERENSCHROOM' in rode doos (J.W. Spear & Söhne, Neurenberg), 1915–1925; Wikimedia Commons photo",
+      "type": "museum",
+      "lang": "nl",
+      "url": "https://commons.wikimedia.org/wiki/File:Spel_%E2%80%9CBOERENSCHROOM%E2%80%9D_in_rode_doos_acht_kaarten,_dobbelsteen_en_fiche,_objectnr_30089.JPG",
+      "date": "1915–1925",
+      "status": "verified",
+      "notes": "'Vervaardiger: J.W. Spear & Söhne, Duitsland, Neurenberg. Kaarten met veelkleurige advocaat, schrijver, burgemeester, secretaris, omroeper, ontvanger, Bart de Boer, Sijmen de Boer. Spelregels aan binnenzijde. Ingeslagen deksel: JWS & S in liggend schild met lans.' Confirms the JWS&S device (our 'Bavaria lans' decoding) and the 1918 cast renames (Schrijver/Omroeper) already on this 1915–1925 box."
+    },
+    {
+      "id": "amstel-mare-1995",
+      "title": "R. van Slobbe, 'Gezelschapsspelen', Amstel Mare (Vereniging Historisch Amstelveen), jrg. 6, nr. 1, februari 1995, pp. 29–31",
+      "type": "pdf",
+      "lang": "nl",
+      "url": "https://historischamstelveen.nl/images/1995_061_p_00-37.pdf",
+      "date": "1995",
+      "status": "verified",
+      "notes": "Local-history article on Boerenschroom with reproductions of cards No. 3 (Burgemeester, rhyme 'Al is eenieder niet content / Ik trek gerust mijn traktement...') and No. 7 (Boer Sijmen: 'S + niet → Sijmen, betaal! Ik arme Sijmen moet betaal / Mogt ik hem met mijn vork onthalen'). Independent 1995 evidence of the card iconography and rhymes."
+    },
+    {
+      "id": "sijmen-betaal-idiom",
+      "title": "The saying 'Sijmen (moet) betalen' — ensie.nl spreekwoordenbank; puzzel.woordenboek.nu ('Afkomstig uit het oude Nederlandse kaart- en dobbelstenenspel Boerenschroom. Op de kaart...'); Delpher journal OCR ('Ik arme Sijmen moet betalen...')",
+      "type": "web",
+      "lang": "nl",
+      "url": "https://www.ensie.nl/spreekwoord/sijmen-betaal",
+      "date": "retrieved 2026-11-12",
+      "status": "verified",
+      "notes": "The game generated a Dutch idiom 'Sijmen betaal!' — the Satire escaped the game table into the language. Earliest print usage of the rhyme still to be pinned via Delpher (journal identifier MMKB16:003876022:00004)."
+    },
+    {
+      "id": "wiki-rules-transcription",
+      "title": "nl.wikipedia 'Boerenschroom' — verbatim 19th-century rules text (Art. 1–6) with old orthography ('jeder', 'dobbelsteenen', 'Verponding, Geslacht of Gemaal')",
+      "type": "wiki",
+      "lang": "nl",
+      "url": "https://nl.wikipedia.org/w/index.php?title=Boerenschroom&action=raw",
+      "date": "retrieved 2026-11-12 (oldid 70032055)",
+      "status": "verified",
+      "notes": "FIFTH independent witness of the Art. 1–6 family: text agrees nearly verbatim with the 1890/1895 leaves (docs/rules/rules.md § 1, § 7). Also carries the card rhymes for Bartel ('Men laat mij dorschen...'), Sijmen and Burgemeester, and the gallery files boerenschroom-rijksontvanger.jpg / boerenschroom-boersijmen.jpg (c. 1920 cards)."
+    },
+    {
+      "id": "marktplaats-1900-set",
+      "title": "Marktplaats listings — full card set 'Uitgever: J.W.S. & S. Bavaria rond 1900' (m2432248837); single card 'No. 7 Boer 1920' (m2441965225); Egel-Spelen vintage set",
+      "type": "web",
+      "lang": "nl",
+      "url": "https://www.marktplaats.nl/q/boerenschroom",
+      "date": "retrieved 2026-11-12",
+      "status": "to_verify",
+      "notes": "Trade evidence of a c. 1900 Spear (J.W.S. & S. Bavaria) edition — bridges the gap between the 1880s Dutch editions and the documented 1918 Spier edition. Sellers' dates are estimates; needs eye-check of photos."
+    }
+  ]
+}

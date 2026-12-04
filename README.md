@@ -134,10 +134,9 @@ across editions), three hall lights, evening mode, print & crop, and the
 
 **Play (online)** — **https://latitude-53.github.io/boerenschroom/** — nothing
 to install at all. Offline: download
-[`Boerenschroom_clean.html`](https://github.com/Latitude-53/boerenschroom/raw/main/index.html)
-(≈ 2.2 MB — the whole app in one file) and double-click it, or open
-[`index.html`](index.html) from a clone. Everything — game, gallery, lab,
-saves — lives in that one file and in your browser's localStorage.
+[`index.html`](https://github.com/Latitude-53/boerenschroom/raw/main/index.html)
+(≈ 2.2 MB — the whole app in one file) and double-click it. Everything — game,
+gallery, lab, saves — lives in that one file and in your browser's localStorage.
 
 **From source**
 

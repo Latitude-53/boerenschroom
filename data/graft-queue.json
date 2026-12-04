@@ -1,0 +1,60 @@
+{
+  "version": "1.4.4-clean",
+  "updated": "2026-12-03",
+  "policy": "The clean (public) build ships only photography that needs no permission letter: public-domain objects photographed by the project archive or by the VIVES spellenlab staff. Every other photo is withheld from the build and grafted back on written consent. This file is the machine registry driving scripts/filter_gallery.js, scripts/graft.py and scripts/prepare_public_repo.py. Human-readable version: docs/graft-registry.md. Letter ids refer to docs/legal/courtesy-letters.md.",
+  "fallback_credit": "photos: project archive \u00b7 spellenlab (VIVES)",
+  "keep_groups": [
+    "koster-1874",
+    "spellenlab-41595",
+    "spellenlab-34287",
+    "wat-nood-1942"
+  ],
+  "keep_note": "25 photos. PD objects: Lakenhal inv. 5824 (1874 booklet + Delpher ad 1874), spellenlab 41595, spellenlab 34287 (lid attr. Daan Hoeksema, 1879-1935 -> PD 2006), spellenlab 43997 'Wat nood?' flyer (anonymous 1942 -> PD 2013). Photos: project archive / VIVES staff of their own records.",
+  "cut_groups": [
+    {
+      "ed": "slot-zuylen-1890",
+      "items": ["sz-lid", "sz-cards-leaf", "sz-cards-full", "sz-box-view", "sz-lid-full", "sz-leaf", "sz-box-cards", "sz-cards-14", "sz-cards-58"],
+      "why": "The 1890 set itself is public domain, but all nine photographs are by Fred Horn (third-party photographer) - photo copyright is his, life + 70.",
+      "unlock": "EN-B (Fred Horn, Stichting SP&L) written consent; NL-C (Slot Zuylen) is the courtesy copy. Graft on his reply.",
+      "letters": ["EN-B", "NL-C"]
+    },
+    {
+      "ed": "spear-spier-1918",
+      "items": ["s1918-lid", "s1918-tins", "s1918-fan", "s1918-leaf"],
+      "why": "1918 object is public domain; the photograph is by Jan van Delden (third-party photographer).",
+      "unlock": "EN-F (the collectors, forwarded via Horn / VIVES) written consent.",
+      "letters": ["EN-F"]
+    },
+    {
+      "ed": "spier-1925",
+      "items": ["s1925-cards-1", "s1925-cards-2", "s1925-box", "s1925-box-2", "s1925-lid-rules"],
+      "why": "1925 object is public domain; the photographs are by Eddy Raymann & Mijndert Anker (third-party photographers).",
+      "unlock": "EN-F (the collectors, forwarded via Horn / VIVES) written consent.",
+      "letters": ["EN-F"]
+    },
+    {
+      "ed": "koster-bussum-1942",
+      "items": ["k1942-cover", "k1942-penningen", "k1942-cards", "k1942-rules", "k1942-penning-dice"],
+      "why": "Cover and card art signed Ary Halsema (1909-1978) - protected to 1 Jan 2049 in RF/NL/BE. No locatable estate, so no letter can clear it. The rules leaf and token sheets are PD (anonymous 1942), but the record ships as one group, so the whole group is withheld.",
+      "unlock": "No letter can clear the Halsema art (estate unknown). Graft only on estate permission, after 1.1.2049, or if archival research reattributes the art (open question 2 of the audit). Manual unlock only: scripts/graft.py unlock --ids ...",
+      "letters": []
+    },
+    {
+      "ed": "egel-1965",
+      "items": ["egel-cards-2", "egel-cards-all", "egel-lid-rules", "egel-parts", "egel-ad"],
+      "why": "Cards signed A. Halsema -> 2049; the lid interior rules text and the catalogue ad page are protected to 1.1.2036 (anonymous 1965 publications) and the scans are full readable reproductions, beyond the quotation exception.",
+      "unlock": "Cards: Halsema estate (to 2049). Lid text + ad: public domain after 31.12.2035 automatically - or estate/publisher consent earlier. Manual unlock only.",
+      "letters": []
+    },
+    {
+      "ed": "sources",
+      "items": ["art-horn-1", "art-horn-2"],
+      "why": "Full-page scans of a copyrighted article: Fred Horn, 'The First \"Protest\" Game Boerenschroom', AGPI Quarterly Vol. 8 No. 1 (Spring 2024), pp. 22-25. Whole-page reproduction is beyond the citation exception; the build keeps short text quotes with attribution instead.",
+      "unlock": "EN-B written consent from the author (Fred Horn), or AGPI permission via gamesandpuzzles.org form. Alternative legal replacement: a quotation block + page references, no scans.",
+      "letters": ["EN-B"]
+    }
+  ],
+  "grafted": [],
+  "graft_note": "Each entry: {id, date, via, note}. via = letter id or 'manual'. Unlocked items are included in the clean build automatically (filter_gallery.js excludes them from the cut) and appear in the public export on the next prepare_public_repo.py run.",
+  "new_material_note": "Material that is not yet in src/js/gallery.js at all (new scans, re-shoots) is injected by scripts/graft.py add --manifest data/graft/manifest.json; see docs/graft-registry.md."
+}

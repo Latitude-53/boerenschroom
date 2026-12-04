@@ -17,75 +17,28 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.zip.outputs.found }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Locate the release zip
-        id: zip
-        run: |
-          Z=$(ls Boerenschroom_v*.zip 2>/dev/null | head -1)
-          if [ -n "$Z" ]; then
-            echo "found=true" >> "$GITHUB_OUTPUT"
-            echo "release zip: $Z"
-          else
-            echo "found=false" >> "$GITHUB_OUTPUT"
-            echo "no Boerenschroom_v*.zip in the repo root yet - upload the clean-public zip to trigger the release"
-          fi
-
-      - name: Unpack the release zip
-        if: steps.zip.outputs.found == 'true'
-        run: |
-          mkdir -p src_tree
-          Z=$(ls Boerenschroom_v*.zip | head -1)
-          unzip -q "$Z" -d src_tree
-          shopt -s dotglob nullglob
-          mv src_tree/boerenschroom-public/* src_tree/
-          rmdir src_tree/boerenschroom-public
-          echo "unpacked tree:" && ls src_tree
-
-      - name: Verify the release tripwire
-        if: steps.zip.outputs.found == 'true'
-        working-directory: src_tree
-        run: |
-          test -s index.html
-          grep -q "rights-cleared gallery" index.html
-          SIZE=$(stat -c%s index.html)
-          echo "index.html: $SIZE bytes"
-          test "$SIZE" -gt 1000000 && test "$SIZE" -lt 3000000
-          B64=$(grep -o 'data:image/[a-z]*;base64' index.html | wc -l)
-          echo "embedded images: $B64"
-          test "$B64" -ge 25
-
-      - name: Stage site (entry file + landing + docs + social image)
-        if: steps.zip.outputs.found == 'true'
-        run: |
-          mkdir -p site
-          cp src_tree/index.html site/index.html
-          cp src_tree/landing.html site/landing.html
-          cp src_tree/og-image.jpg site/og-image.jpg
-          cp -r src_tree/docs site/docs
-          sed -i 's|content="og-image.jpg"|content="https://latitude-53.github.io/boerenschroom/og-image.jpg"|' site/index.html
-          echo "site tree:" && find site -maxdepth 2 | head -20
-
-      - uses: actions/configure-pages@v5
-        if: steps.zip.outputs.found == 'true'
+      - uses: actions/setup-python@v5
         with:
-          enablement: true
-
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.zip.outputs.found == 'true'
+          python-version: "3.12"
+      - run: pip install rjsmin rcssmin
+      - run: node --version && npm --version
+      - name: Install terser (optional, deeper JS minification)
+        run: npm install --no-save terser
+      - name: Build single file
+        run: python3 scripts/build_singlefile.py
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: .
 
   deploy:
     needs: build
-    if: needs.build.outputs.ready == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4

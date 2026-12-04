@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boerenschroom · Досье первой «игры-протеста» · Нидерланды, ≈1840</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2e9d3; --paper2:#ede1c6; --card:#f7f0dd;
+  --ink:#2b2118; --soft:#5c4d3c;
+  --ox:#7f2f26; --gold:#9a7a2e; --line:#c9b58c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"EB Garamond",Georgia,"Times New Roman",serif;
+  font-size:18px; line-height:1.58;
+}
+h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif; font-weight:700; margin:0}
+p{margin:0 0 1em}
+a{color:var(--ox); text-decoration:none; border-bottom:1px solid rgba(127,47,38,.35)}
+a:hover{border-bottom-color:var(--ox)}
+.wrap{max-width:1000px; margin:0 auto; padding:0 26px}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 42px; text-align:center;
+  background:
+    radial-gradient(1200px 400px at 50% -80px, rgba(154,122,46,.10), transparent 70%),
+    var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.frame{max-width:920px; margin:0 auto; padding:34px 30px 38px;
+  border:1px solid var(--line); outline:1px solid var(--line); outline-offset:5px;
+  background:var(--paper2);
+}
+.kicker{font-size:13px; letter-spacing:.34em; text-transform:uppercase; color:var(--soft)}
+.hero h1{font-size:clamp(44px,7.5vw,84px); letter-spacing:.10em; margin:14px 0 4px; color:var(--ink)}
+.hero h1 span{color:var(--ox)}
+.subtitle{font-size:clamp(17px,2.4vw,22px); font-style:italic; color:var(--soft); margin-top:2px}
+.dice-row{display:flex; gap:18px; justify-content:center; margin:26px 0 8px}
+.die{width:86px; height:86px; border-radius:14px;
+  border:2px solid var(--ink); box-shadow:inset 0 0 0 4px var(--card), 0 3px 0 rgba(43,33,24,.25);
+  background:var(--card); display:flex; align-items:center; justify-content:center;
+  font-family:"Playfair Display",serif; font-size:44px; font-weight:900; color:var(--ox);
+}
+.die.small{font-size:26px; color:var(--ink)}
+.die-cap{font-size:13.5px; color:var(--soft); margin-top:8px; letter-spacing:.04em}
+.lead{max-width:760px; margin:22px auto 0; text-align:center; font-size:19.5px}
+.langnote{margin-top:18px; font-size:13px; color:var(--soft); letter-spacing:.06em}
+
+/* ---------- nav ---------- */
+nav{position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line)}
+nav .wrap{display:flex; flex-wrap:wrap; gap:4px 22px; justify-content:center; padding:10px 26px}
+nav a{font-size:14.5px; letter-spacing:.05em; border-bottom:none; color:var(--soft)}
+nav a:hover{color:var(--ox)}
+
+/* ---------- sections ---------- */
+main{padding:10px 0 30px}
+section{padding:44px 0 12px}
+.sec-head{display:flex; align-items:center; gap:18px; margin-bottom:8px}
+.sec-head::before,.sec-head::after{content:""; height:1px; background:var(--line); flex:1}
+h2{font-size:clamp(24px,3.4vw,32px); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap}
+.sec-sub{text-align:center; color:var(--soft); font-style:italic; margin-bottom:26px}
+
+.note{background:var(--paper2); border-left:3px solid var(--gold);
+  padding:14px 18px; margin:0 0 24px; color:var(--soft); font-size:16.5px}
+
+/* ---------- timeline ---------- */
+.tl{border-left:2px solid var(--line); margin-left:8px; padding-left:26px}
+.tl-item{position:relative; padding:0 0 22px}
+.tl-item:last-child{padding-bottom:4px}
+.tl-item::before{content:""; position:absolute; left:-33px; top:9px; width:11px; height:11px;
+  border-radius:50%; background:var(--ox); box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--line)}
+.year{display:inline-block; font-family:"Playfair Display",serif; font-weight:700;
+  color:var(--ox); font-size:19px; letter-spacing:.04em; margin-right:10px}
+.tl-item h3{display:inline; font-size:19px}
+.tl-item p{margin:6px 0 0; color:var(--soft); font-size:16.5px}
+.tl-item.fr{--ox:#3f5a44}
+.tl-item.fr::before{background:#3f5a44}
+.fr-tag{display:inline-block; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+  color:#3f5a44; border:1px solid #3f5a44; border-radius:999px; padding:1px 10px; margin-left:8px; vertical-align:2px}
+
+/* ---------- role cards ---------- */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px}
+.card{background:var(--card); border:1px solid var(--line); padding:18px 20px 16px; position:relative}
+.card::before{content:""; position:absolute; inset:6px; border:1px solid rgba(154,122,46,.45); pointer-events:none}
+.card-head{display:flex; align-items:center; gap:14px; margin-bottom:8px}
+.medal{flex:0 0 auto; width:52px; height:52px; border-radius:50%;
+  border:1.6px solid var(--ox); color:var(--ox);
+  display:flex; align-items:center; justify-content:center;
+  font-family:"Playfair Display",serif; font-weight:900; font-size:20px;
+  background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.5), transparent 60%)}
+.card h3{font-size:18.5px; line-height:1.25}
+.card .nl{display:block; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-top:2px; font-family:"EB Garamond",serif; font-weight:600}
+.card p{font-size:15.8px; margin:0 0 10px; color:var(--ink)}
+.rhyme{border-top:1px dashed var(--line); padding-top:9px; margin-top:auto}
+.rhyme .nlq{font-style:italic; color:var(--soft); font-size:15px; display:block}
+.rhyme .ruq{font-size:15px; display:block; margin-top:3px}
+.chip{display:inline-block; margin-top:10px; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ox); border:1px solid rgba(127,47,38,.5); border-radius:999px; padding:2px 11px}
+.chip.green{color:#3f5a44; border-color:rgba(63,90,68,.5)}
+.chip.grey{color:var(--soft); border-color:rgba(92,77,60,.5)}
+
+/* ---------- rules steps ---------- */
+.steps{counter-reset:st}
+.step{display:flex; gap:18px; padding:14px 0; border-top:1px solid var(--line)}
+.step:first-child{border-top:none}
+.step::before{counter-increment:st; content:counter(st,upper-roman);
+  font-family:"Playfair Display",serif; font-weight:700; font-size:22px; color:var(--ox);
+  flex:0 0 52px; text-align:center; border:1px solid var(--line); align-self:flex-start; padding:6px 0; background:var(--card)}
+.step p{margin:0; font-size:16.8px}
+.step b{font-family:"Playfair Display",serif; letter-spacing:.02em}
+.dice-faces{display:flex; flex-wrap:wrap; gap:16px; margin:20px 0 6px}
+.face{background:var(--card); border:1.6px solid var(--ink); border-radius:10px; padding:12px 16px; min-width:190px}
+.face .fl{font-family:"Playfair Display",serif; font-weight:900; font-size:30px; color:var(--ox); display:block; text-align:center}
+.face .fd{display:block; text-align:center; font-size:14px; color:var(--soft); margin-top:4px}
+
+/* ---------- lists / tables ---------- */
+ul.spots{list-style:none; padding:0; margin:0}
+ul.spots li{padding:10px 0 10px 40px; position:relative; border-top:1px solid var(--line); font-size:16.8px}
+ul.spots li:first-child{border-top:none}
+ul.spots li::before{content:"✚"; position:absolute; left:6px; top:9px; color:var(--ox); font-size:15px}
+table{width:100%; border-collapse:collapse; font-size:15.6px; margin-top:6px}
+th{font-family:"Playfair Display",serif; font-size:13px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--soft); text-align:left; border-bottom:2px solid var(--ink); padding:8px 10px}
+td{border-bottom:1px solid var(--line); padding:9px 10px; vertical-align:top}
+td.num{white-space:nowrap; color:var(--soft)}
+.st{display:inline-block; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border-radius:999px; padding:2px 9px; white-space:nowrap}
+.st.v{color:#3f5a44; border:1px solid rgba(63,90,68,.55)}
+.st.tv{color:var(--gold); border:1px solid rgba(154,122,46,.6)}
+.st.ls{color:var(--ox); border:1px solid rgba(127,47,38,.55)}
+
+/* ---------- plan ---------- */
+.plan{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px}
+.phase{background:var(--card); border:1px solid var(--line); padding:16px 18px}
+.phase .ph{font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold)}
+.phase h3{font-size:17.5px; margin:4px 0 6px}
+.phase p{font-size:14.6px; color:var(--soft); margin:0}
+.phase.done{border-left:4px solid #3f5a44}
+
+footer{border-top:1px solid var(--line); margin-top:40px; padding:30px 0 44px; color:var(--soft); font-size:14.6px}
+footer p{margin:0 0 8px}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .step::before{flex-basis:42px; font-size:18px}
+  h2{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="frame">
+      <div class="kicker">Исследовательское досье · v0.2 · ноябрь 2026</div>
+      <h1>BOEREN<span>SCHROOM</span></h1>
+      <div class="subtitle">«Крестьянский трепет» — первая настольная игра-«протест» · Нидерланды, ≈1840</div>
+
+      <div class="dice-row">
+        <div>
+          <div class="die">B</div>
+          <div class="die-cap">кость Бартела: B · 1 · 2 · 3 · niet · niet</div>
+        </div>
+        <div>
+          <div class="die small">S</div>
+          <div class="die-cap">кость Симена: S · 4 · 5 · 6 · niet · niet</div>
+        </div>
+      </div>
+
+      <p class="lead">Старинная нидерландская игра на 2–8 человек: восемь карт-ролей,
+      две кости с буквами и «пустыми» гранями <em lang="nl">niet</em>, общий банк.
+      Чиновники кормятся из казны, двое крестьян — Бартел и Симен — платят налоги,
+      а когда выпадают обе буквы разом, фельдвагер объявляет: <em lang="nl">de boeren
+      schroom</em> — налоги растут. По определению историка игр Фреда Хорна —
+      первая дошедшая до нас настольная игра, высмеивающая не соперника, а
+      <b>государство</b>.</p>
+
+      <div class="langnote">RU · цитаты и термины — в оригинале NL · названия источников — EN/FR/NL</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#sushchnost">Суть</a>
+    <a href="#izdaniya">Хронология</a>
+    <a href="#roli">Восемь карт</a>
+    <a href="#ekspertiza">Экспертиза 1874</a>
+    <a href="#mehanika">Правила</a>
+    <a href="#franciya">Французский близнец</a>
+    <a href="#pyatna">Белые пятна</a>
+    <a href="#istochniki">Источники</a>
+    <a href="#proekt">План проекта</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= СУТЬ ================= -->
+  <section id="sushchnost">
+    <div class="sec-head"><h2>Суть</h2></div>
+    <p class="sec-sub">что это за зверь и почему он — джекпот для реконструкции</p>
+
+    <p>После наполеоновских войн Нидерланды выстраивали новую фискальную машину:
+    единая налоговая служба, поземельный сбор <em lang="nl">verponding</em>, муниципальные
+    сборы, акцизы на зерно, скот и мельницы. На крестьянина легло и старое, и новое.
+    Около 1840 года — на фоне неурожаев и болезней растений в Северной Голландии —
+    неизвестный автор выпускает игру, в которой вся эта машина превращена в шесть
+    карт, две кости и один общий банк: <b>чиновники всех уровней кормятся из казны,
+    а два крестьянина платят</b>.</p>
+
+    <p>Механически это представитель семейства «банковских» игр (родня
+    <em lang="en">Bell &amp; Hammer</em> и французского <em lang="fr">Jeu du Cheval Blanc</em>),
+    но идейно — нечто новое: сатира направлена не на партнёра по столу, а на саму
+    налоговую вертикаль. Хорн называет её <b>первой «игрой-протеста»</b>. Игра
+    прожила на рынке около 140 лет (≈1840 → факсимиле 1980-х), пережила военное
+    издание в оккупированной Бельгии и оставила след в языке: выражение
+    <em lang="nl">«Sijmen moet betalen»</em> («Симен должен заплатить») до сих пор
+    всплывает в нидерландской речи.</p>
+
+    <div class="note">Параллель для исследователя: <em>boer</em> — «крестьянин/фермер»;
+    для южноафриканской линии (буры, отказ от британского диктата) игра ценна не
+    сюжетно, а как ранний артефакт самой оси «крестьянин против фискального
+    диктата» — образ, который бурские сообщества знали не понаслышке.</div>
+  </section>
+
+  <!-- ================= ИЗДАНИЯ ================= -->
+  <section id="izdaniya">
+    <div class="sec-head"><h2>Хронология изданий</h2></div>
+    <p class="sec-sub">двенадцать известных версий — от оригинала до французского близнеца</p>
+
+    <div class="tl">
+      <div class="tl-item">
+        <span class="year">≈1840</span><h3>Оригинал · Нидерланды</h3>
+        <p>Неизвестный издатель. 8 карт, 2 кости с буквами B и S, буклет правил.
+        Фарфоровые кости в ранних комплектах. По Хорну — в продаже с 1840 года
+        до 1980-х.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">1854?</span><h3>Экземпляр Museum De Lakenhal · Лейден</h3>
+        <p>Хорн называет инв. 5624 и дату 1854; запись базы, найденная владельцем
+        проекта, — инв. 5824 и 1874. Конфликт решит музейная карточка (OQ-14).</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">1874</span><h3>H. G. Koster C.J. Zn. · Амстердам</h3>
+        <p>Самый ранний датированный комплект (Lakenhal, инв. 5824): коробка с
+        виньеткой «двое мужчин», 8 карт и буклет «Van het Boerenschroomspel» —
+        <b>первый известный оригинальный голландский текст правил</b>. Разбор —
+        в Экспертизе № 1 ниже.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">ок. 1890</span><h3>«Boerschroom» · Kasteelmuseum Slot Zuylen</h3>
+        <p>Деревянная коробка, литографированная крышка в раме, 8 карт и отдельный
+        лист правил <b>«Boerschroom.»</b> (двойное S) — <b>второй оригинальный
+        текст правил</b>; фото Фреда Хорна (Spellenlab № 44324). Именно этот
+        лист оказался почти дословным источником перевода Хорна. Разбор — в
+        Экспертизе № 2.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">кон. XIX</span><h3>Версия в деревянном коробке</h3>
+        <p>«Самая известная версия в коллекционных кругах»: карты с сатирическими
+        рифмами, фарфоровые кости B/S. Вероятно, это и есть комплект Slot Zuylen
+        ок. 1890 (фото делал сам Хорн) — отождествление проверяем.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">нач. XX</span><h3>Gebr. Koster · Арнем</h3>
+        <p>Красно-синий бумажный конверт, 8 карт, листок правил. Заголовок:
+        <em lang="nl">«Een oud rijksbelastingskansspel van toen en nu»</em> — «старое
+        налоговое лото тогда и сейчас».</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">1920-е</span><h3>Лист-выкройка для самоклейки костей</h3>
+        <p>Печатный вырубной лист <em lang="nl">«Wat nood?… Dobbelsteennood? Och kom!…
+        Ik maak ze zelf in ’n paar minuten!»</em> — «Нет костей? Сделай сам за пару
+        минут!».</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">1918</span><h3>J. W. Spier &amp; Söhne · Бавария (Фюрт)</h3>
+        <p>Игра пересекает мировую войну в живом тираже и меняет страну-изготовителя:
+        красная коробка с серебряным тиснением, клеймо-копьё «J.W.S. &amp; S. — BAVARIA»,
+        новые рисунки, <b>все стишки переписаны</b>, роли переименованы (Schrijver,
+        Omroeper), налоги названы по-новому (personeele belasting, grondbelasting)
+        — механика 1840 года нетронута. <b>Третий оригинальный текст правил</b>.
+        Разбор — в Экспертизе № 3.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">1940–45</span><h3>J. W. Van Goederen · Кортрейк, Бельгия</h3>
+        <p>Военное издание: без коробки, карты в бумажном конверте, кости продавались
+        отдельно — игроки клеили их сами. Экземпляр из коллекции Хорна ныне в
+        Vlaams Speelkaartenmuseum.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">1980-е</span><h3>Факсимильное переиздание</h3>
+        <p>Точка в непрерывной 140-летней рыночной истории игры.</p>
+      </div>
+      <div class="tl-item fr">
+        <span class="year">≈1840-е</span><h3>Франция: Jeu du Percepteur<span class="fr-tag">параллельная ветвь</span></h3>
+        <p><em lang="fr">«Jeu du Percepteur, ou les Cauchemars du Laboureur»</em>
+        («Налоговик, или Кошмары пахаря»), издатель A.&nbsp;Lion&nbsp;fils, рисунки
+        Bernard Coudert. Вариант «Jeu du Cheval Blanc»: 8 односторонних карт,
+        <b>8 костей</b>, крестьяне — Мартен (M) и Симон (S). Правила утрачены.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">?–?</span><h3>«Красная коробка» · объект 30089</h3>
+        <p>Вероятно, <b>второй сохранившийся экземпляр</b> издания Spier 1918 года:
+        конфигурация совпадает (красная коробка с серебряной печатью, две чёрные
+        кости, фишка). Сверить клеймо крупным планом.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КАРТЫ ================= -->
+  <section id="roli">
+    <div class="sec-head"><h2>Восемь карт</h2></div>
+    <p class="sec-sub">весь голландский аппарат угнетения — на восьми листочках картона</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-head"><div class="medal">I</div>
+          <h3>Адвокат<span class="nl">Advocaat</span></h3></div>
+        <p>В эндшпиле, когда бросивший перебрал остаток банка, сдирает с него
+        разницу между «глазами» и монетами в казне.</p>
+        <div class="rhyme"><span class="chip grey">только эндшпиль</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="medal">II</div>
+          <h3>Писарь<span class="nl">Klerk</span></h3></div>
+        <p>Напарник адвоката по эндшпилю: берёт с перебравшего по монете за каждую
+        выпавшую «пустую» грань.</p>
+        <div class="rhyme"><span class="chip grey">только эндшпиль</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="medal">III</div>
+          <h3>Бургомистр<span class="nl">Burgemeester</span></h3></div>
+        <p>Открывает партию и задаёт направление ходов «по ходу солнца». Каждый раз,
+        когда сверху выпадает <b>B</b>, забирает из банка выпавшее число «глаз».</p>
+        <div class="rhyme"><span class="nlq">«Al is eenieder niet content, ik trek gerust mijn traktement…»</span>
+        <span class="ruq">«Пусть все и не довольны — жалованье своё получаю исправно»</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="medal">IV</div>
+          <h3>Секретарь<span class="nl">Secretaris</span></h3></div>
+        <p>Тень бургомистра: при выпадении сверху <b>S</b> из банка платят ему.</p>
+        <div class="rhyme"><span class="chip grey">триггер S</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="medal">V</div>
+          <h3>Фельдвагер<span class="nl">Veldwachter</span></h3></div>
+        <p>Голос казны: когда выпадают B и S разом («boerenschroom»), объявляет о
+        повышении всех налогов и собирает за объявление по монете с каждого
+        прочего игрока.</p>
+        <div class="rhyme"><span class="chip">событие B+S</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="medal">VI</div>
+          <h3>Сборщик податей<span class="nl">Rijks-Ontvanger</span></h3></div>
+        <p>Главный кормилец: по монете из банка за каждую «пустую» грань. Ведёт
+        аукцион. Единственное ограничение в игре: ему <b>запрещено</b> владеть
+        крестьянской картой.</p>
+        <div class="rhyme"><span class="chip">триггер niet</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="medal">VII</div>
+          <h3>Крестьянин Бартел<span class="nl">Boer Bartel</span></h3></div>
+        <p>Платит «B-налоги»: Verponding (поземельный), Geslacht, Gemaal — по
+        названиям обоих оригиналов; в переводе Хорна — «муниципальный и акциз».
+        Налоги растут с каждым «boerenschroom».</p>
+        <div class="rhyme"><span class="nlq">«Men laat mij dorschen, laat mij zweeten, en ’t wordt door andren opgegeten»</span>
+        <span class="ruq">«Меня заставляют молотить, заставляют потеть — а едят другие»</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="medal">VIII</div>
+          <h3>Крестьянин Симен<span class="nl">Boer Sijmen</span></h3></div>
+        <p>Зеркальный близнец Бартела: платит «S-налоги». С вилами наготове — и с
+        растущим долгом казне.</p>
+        <div class="rhyme"><span class="nlq">«Ik arme Sijmen moet betalen! Mogt ik hem met mijn vork onthalen!»</span>
+        <span class="ruq">«Мне, бедному Симену, платить! Эх, насадить бы сборщика на вилы!»</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ЭКСПЕРТИЗА 1874 ================= -->
+  <section id="ekspertiza">
+    <div class="sec-head"><h2>Экспертиза № 1 · Костер, 1874</h2></div>
+    <p class="sec-sub">оригинальный голландский буклет против перевода Хорна — «правила подгуливают» доказано</p>
+
+    <p>Найден самый ранний датированный комплект: <b>H.&nbsp;G.&nbsp;Koster C.J.&nbsp;Zn.,
+    Амстердам, 1874</b> (Museum De Lakenhal, инв. 5824). Внутри крышки — буклет
+    «Van het Boerenschroomspel»: первый известный нам оригинальный голландский
+    текст Art.&nbsp;1–6 (транскрипция, перевод и полный разбор — в
+    <a href="../editions/koster-1874.md">docs/editions/koster-1874.md</a>).
+    Сравнение с переводом Фреда Хорна (AGPI 2024) даёт четыре расхождения:</p>
+
+    <table>
+      <thead><tr><th>Пункт</th><th>Оригинал 1874</th><th>Перевод Хорна (AGPI 2024)</th></tr></thead>
+      <tbody>
+        <tr><td>Куда идут налоги (ст. 5)</td><td><b>лично Онтвангеру</b>, в карман — банк при налогах не толстеет</td><td>получатель не назван</td></tr>
+        <tr><td>Онтвангер за пустую грань</td><td><b>такой статьи нет</b></td><td>берёт из банка по 1 монете за каждый Niet</td></tr>
+        <tr><td>Названия буквы-налогов</td><td>Verponding, Geslacht, Gemaal</td><td>Verponding, Gemeentel., Excise</td></tr>
+        <tr><td>Эндшпиль: недобор</td><td>буклет молчит (пустой бросок?)</td><td>недобор забирается из банка</td></tr>
+        <tr><td>Победа (ст. 6)</td><td colspan="2">совпадает: точный бросок забирает банк; 1874 уточняет — <b>весь</b> остаток</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note"><b>Загадка триггера.</b> Буклет: «Niet, выброшенный с B и S —
+    это и есть Boeren-Schroom». При костях с одной буквой на кости буквальное
+    сочетание невозможно; два чтения: (A) буквенный Niet — пустая грань + буква
+    (≈11&#8201;% бросков) и (C) двойная буква B+S (≈2,8&#8201;%). Экономики различаются в
+    четыре раза — это будет первый A/B-эксперимент лаборатории симуляций.
+    Для издания ок. 1890 загадка снята: B и S разом — см. Экспертизу № 2.</div>
+  </section>
+
+  <!-- ================= ЭКСПЕРТИЗА 1890 ================= -->
+  <section id="ekspertiza1890">
+    <div class="sec-head"><h2>Экспертиза № 2 · «Boerschroom», ок. 1890</h2></div>
+    <p class="sec-sub">второй оригинальный текст правил — и он почти дословно совпадает с переводом Хорна</p>
+
+    <p>Комплект из <b>Kasteelmuseum Slot Zuylen</b> (запись Spellenlab № 44324,
+    фотографии сделал сам <b>Фред Хорн</b>): деревянная коробка,
+    литографированная крышка «BOERENSCHROOM» в раме, 8 карт и отдельный лист
+    правил с заголовком <b>«Boerschroom.»</b> — через двойное S (внутри одного
+    комплекта название пишется по-разному: лист — «Boerschroom», крышка и
+    карты — «Boerenschroom»!). Издатель не назван; печать дешёвая, с пачкой
+    опечаток — массовый лист, «самое ходовое издание». Полный разбор — в
+    <a href="../editions/slot-zuylen-1890.md">docs/editions/slot-zuylen-1890.md</a>.</p>
+
+    <p><b>Перевод Хорна нашёл свой источник.</b> С этим листом совпадают дословно:
+    «15 à 20»; «met de zon om» («по ходу солнца» — в 1874-м этого оборота
+    нет!); «boven op den dobbelsteen» («наверху кости»); формула триггера
+    «B.&nbsp;S.»; правило недобора в эндшпиле (которого в 1874-м нет). Единственное
+    расхождение от обоих оригиналов — названия налогов: лист, как и буклет
+    1874 года, говорит «Verponding, Geslacht of Gemaal», а Хорн — «Verponding,
+    Gemeentel., Excise» (OQ-19; кандидат на его источник — арнемский лист
+    «van toen en nu»).</p>
+
+    <table>
+      <thead><tr><th>Кости (пиктограммы карты № 6)</th><th>Реплика Онтвангера</th><th>Что решает</th></tr></thead>
+      <tbody>
+        <tr><td>пустая + пустая</td><td><em lang="nl">«N. N. Betaal, Personeel!»</em></td><td>«личный налог» = именно <b>двойная пустая</b>, платит бросавший</td></tr>
+        <tr><td>B + пустая</td><td><em lang="nl">«Bart, betaal uwe grondlasten!»</em></td><td>Бартел платит «поземельные поборы»</td></tr>
+        <tr><td>S + пустая</td><td><em lang="nl">«Sijmen, betaal uwe grondlasten!»</em></td><td>Симен платит «поземельные поборы»</td></tr>
+        <tr><td>B + S</td><td><em lang="nl">«Kom, Veldwachter! loop eens rond!»</em></td><td><b>Boerenschroom = B и S разом</b> (1/36 бросков) — загадка триггера снята</td></tr>
+      </tbody>
+    </table>
+
+    <p>Пары на картах № 3 и № 4 (B с 6·5·4, S с 3·2·1) заодно подтверждают состав
+    костей: кость-B несёт 1·2·3, кость-S — 4·5·6, по одной букве на кость.
+    Единственная двусмысленность листа — фраза <em lang="nl">«De Ontvanger trekt …
+    eenen penning»</em> (не сказано, откуда берёт): либо он взыскивает с
+    плательщика лично (карта № 6 — его монолог-взыскание), либо доит банк, как
+    в переводе Хорна. Обе читки пойдут в лабораторию симуляций отдельными
+    конфигами (OQ-21).</p>
+
+    <div class="note"><b>Итог для движка.</b> Теперь три текстуальных свидетеля:
+    1874 (буклет), ок. 1890 (лист) и перевод Хорна ≈ лист поздней семьи. «Дрейф
+    правил» между изданиями — документальный факт: менялись формулировки
+    триггера, появлялось/исчезало правило недобора, плавали названия налогов.
+    На картах крестьяне зовутся «Bart» и «Sijmen», на листе — «Bartel и
+    Sijmen».</div>
+  </section>
+
+  <!-- ================= ЭКСПЕРТИЗА 3 ================= -->
+  <section id="ekspertiza1918">
+    <div class="sec-head"><h2>Экспертиза № 3 · Spier (Bavaria), 1918</h2></div>
+    <p class="sec-sub">полная переработка при нетронутой механике — и разгадка «Bavaria lans»</p>
+
+    <p>Комплект из записи <b>Spellenlab № 44991</b> (фото <b>Яна ван Делдена</b>):
+    красная коробка с серебряным тиснением «BOEREN- / SCHROOM», 8 карт
+    12,8×17&nbsp;см, две чёрные деревянные кости (буквы в белых медальонах),
+    два жестяных фишедержателя и <b>лист правил с фиолетовой печатью</b>.
+    Издатель — <b>J.&nbsp;W. Spier &amp; Söhne, Фюрт (Бавария)</b>: загадочная фраза
+    описания «Doos met alleen <b>Bavaria lans</b>» прочитана на самом листе —
+    текст завершается фирменным клеймом фабрики, <b>копьём, обвитым знаменем
+    «J.W.S. &amp; S. — BAVARIA»</b> (то же клеймо тиснено на крышке). Фирма, основанная
+    в 1879 году Якобом Вольфом Шпиром, в 1918-м ещё немецкая; в Британии она
+    станет J.&nbsp;W. Spear &amp; Sons. Полный разбор — в
+    <a href="../editions/spear-spier-1918.md">docs/editions/spear-spier-1918.md</a>.</p>
+
+    <p><b>Ревизия всего, кроме правил.</b> Новые рисунки, <b>все восемь стишков
+    написаны заново</b>, роли переименованы (Klerk → <b>Schrijver</b>,
+    Veldwachter → <b>Omroeper</b>), правила даны сплошной прозой без нумерации
+    Art., названия налогов осовременены в третий раз: <b>personeele
+    belasting / grondbelasting</b> — действующие имена (grondbelasting — это и
+    есть переименованная verponding!). Взнос зафиксирован: 20 пеннингов.
+    Каталожная наклейка на дне: № 17546.</p>
+
+    <table>
+      <thead><tr><th>Кости (пиктограммы карты № 6)</th><th>Реплика Онтвангера</th><th>Что решает</th></tr></thead>
+      <tbody>
+        <tr><td>пустая + пустая</td><td><em lang="nl">«Meneer, betaal de personeele belasting.»</em></td><td>как в 1890-м: «личный налог» = двойная пустая, платит бросавший</td></tr>
+        <tr><td>B + пустая</td><td><em lang="nl">«Bart, betaal je grondbelasting.»</em></td><td>Барт платит поземельный</td></tr>
+        <tr><td>S + пустая</td><td><em lang="nl">«Sijmen, betaal je grondbelasting.»</em></td><td>Симен платит поземельный</td></tr>
+        <tr><td>B + S</td><td><em lang="nl">«Omroeper, doe je plicht.»</em></td><td><b>Триггер B+S подтверждён вторым изданием</b>; объявляет теперь глашатай</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note"><b>Итог для движка.</b> Четвёртый текстуальный свидетель.
+    Налоги идут лично Онтвангеру — теперь прямо: <em lang="nl">«moet één penning
+    aan den ontvanger worden betaald»</em> (читка A закрыта и для листа 1890).
+    Недобор в эндшпиле задокументирован в третий раз; явная формула выплаты
+    победителю по-прежнему только в 1874-м. Механический скелет 1840 года
+    пережил 78 лет и Первую мировую — обновляются лишь имена, термины и
+    картинки.</div>
+  </section>
+
+  <!-- ================= ПРАВИЛА ================= -->
+  <section id="mehanika">
+    <div class="sec-head"><h2>Правила на пальцах</h2></div>
+    <p class="sec-sub">реконструкция по Art. 1–6; строгая версия и спорные места — в docs/rules/rules.md</p>
+
+    <div class="dice-faces">
+      <div class="face"><span class="fl">B</span><span class="fd">и ещё пять граней: 1 · 2 · 3 · пустая · пустая</span></div>
+      <div class="face"><span class="fl">S</span><span class="fd">и ещё пять граней: 4 · 5 · 6 · пустая · пустая</span></div>
+      <div class="face"><span class="fl" style="color:var(--soft)">niet</span><span class="fd">пустая грань — налоговое событие</span></div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><p><b>Касса.</b> Каждый вносит в банк 15–20 монет (договариваются
+      перед партией).</p></div>
+      <div class="step"><p><b>Аукцион — сатира в чистом виде.</b> Шесть карт чиновников
+      продаются с молотка <b>на повышение</b>, деньги уходят в банк. Две карты
+      крестьян продаются <b>на понижение</b>: цена стартует высоко и падает, пока
+      кто-то не возьмёт, — и банк <b>платит ему компенсацию</b> за обузу. Взять
+      крестьянина — пассив, за который доплачивают; и это голландский аукцион
+      в голландской игре.</p></div>
+      <div class="step"><p><b>Ходы.</b> Первым бросает бургомистр, далее по кругу
+      («по ходу солнца»). Бросают все, карты лишь добавляют триггеры.</p></div>
+      <div class="step"><p><b>Выплаты за «глаза».</b> Чистое число — столько монет из
+      банка бросившему. Сверху <b>B</b> — банк платит бургомистру; сверху
+      <b>S</b> — секретарю.</p></div>
+      <div class="step"><p><b>Налоги.</b> «Пустая» грань — сборщик податей берёт монету
+      из банка. Двойная пустая = «личный налог», платит бросавший. Пустая рядом с
+      буквой = поземельный/муниципальный/акциз — платит соответствующий крестьянин
+      (B→Бартел, S→Симен). Обе буквы разом = <b>boerenschroom</b>: все налоги
+      +1 монета, фельдвагер объявляет и собирает с каждого по монете.</p></div>
+      <div class="step"><p><b>Эндшпиль.</b> Бросил больше, чем осталось в банке, — карты
+      и буквы умолкают: адвокат сдирает разницу, писарь собирает по монете за
+      «niet». Партия кончается, когда кто-то выбрасывает <b>ровно</b> столько,
+      сколько осталось, — банк целиком уходит ему.</p></div>
+    </div>
+
+    <div class="note">Внимание: шаги выше следуют переводу Хорна. Оригинал 1874 года
+    расходится в трёх пунктах — налоги идут лично Онтвангеру; статьи «Онтвангер
+    берёт из банка за Niet» нет; в эндшпиле о недоборе буклет молчит. См.
+    «Экспертизу № 1». Лист ок. 1890, наоборот, подтверждает формулировки Хорна
+    почти дословно (включая недобор) — но двусмысленную фразу об Онтвангере
+    допускает и в чтении «взыскивает с плательщика лично» (OQ-21). См.
+    «Экспертизу № 2». Издание 1918 года (Spier, Бавария) закрывает спор:
+    налоги платятся лично Онтвангеру («aan den ontvanger betaald»), триггер —
+    B и S разом. См. «Экспертизу № 3».</div>
+  </section>
+
+  <!-- ================= ФРАНЦИЯ ================= -->
+  <section id="franciya">
+    <div class="sec-head"><h2>Французский близнец</h2></div>
+    <p class="sec-sub">Jeu du Percepteur, ou les Cauchemars du Laboureur · A. Lion fils</p>
+
+    <p>Пока игра считалась чисто голландской, французская версия стала сюрпризом:
+    во время визита к парижскому дилеру Фред Хорн обнаружил <em lang="fr">«Jeu du
+    Percepteur»</em> — «Налоговика, или Кошмары пахаря». Тот же скелет (вариант
+    семейства <em lang="fr">Jeu du Cheval Blanc</em>), но свои причуды: восемь
+    <b>односторонних</b> карт с номером или буквой, <b>восемь костей</b> вместо двух,
+    и вместо Бартела с Сименом — французские крестьяне <b>Мартен и Симон</b>
+    (буквы M и S). Правила не сохранились — их придётся реконструировать по
+    голландской основе и помечать как реконструкцию. Рисунки атрибутируются
+    Bernard Coudert (Le Vieux Papier № 429, 2018).</p>
+
+    <div class="note">Для симулятора это готовый «второй режим»: тот же банк, тот же
+    аукцион, но восемь костей и другая каста персонажей — если реконструкция
+    сойдётся.</div>
+  </section>
+
+  <!-- ================= БЕЛЫЕ ПЯТНА ================= -->
+  <section id="pyatna">
+    <div class="sec-head"><h2>Белые пятна</h2></div>
+    <p class="sec-sub">что мы ищем — и куда можно вплести твои архивные находки</p>
+
+    <ul class="spots">
+      <li><b>Тексты поздних редакций.</b> Оригиналы 1874 (буклет Костера),
+      ок. 1890 (лист «Boerschroom», Slot Zuylen) и 1918 (лист Spier, Бавария)
+      уже транскрибированы; остаются лист Gebr. Koster (Арнем, «van toen en nu» —
+      кандидат на источник перевода Хорна с «Gemeentel./Excise», OQ-19) и
+      невидимый источник самого перевода Хорна (четвёртая редакция).
+      Датировка 1918 года и каталожный № 17546 — сверить с архивом Спира
+      (Немецкий игровой архив, Нюрнберг).</li>
+      <li><b>Датировка «≈1840» без источника</b> — в Википедии стоит пометка
+      <em lang="nl">bron?</em>. Ищем основание в печатных работах Хорна и музейных
+      каталогах.</li>
+      <li><b>Спорные места ст. 4–6:</b> кому идут налоги (сборщику лично или ещё и
+      банку — OQ-21), триггер эскалации в редакции 1874 года (чтение A против
+      C), поведение при банкротстве игрока. Полный реестр — 24 вопроса в
+      rules.md.</li>
+      <li><b>Французские правила утрачены</b> — реконструкция по аналогии, с явной
+      пометкой.</li>
+      <li><b>Порядок карт расходится по изданиям</b> (Koster против деревянного
+      коробка) — нужны транскрипции карточных текстов со сканов.</li>
+      <li><b>Права на фотографии музеев</b> — проверяем пофайлово; републикуем только
+      public domain, остальное линкуем.</li>
+    </ul>
+  </section>
+
+  <!-- ================= ИСТОЧНИКИ ================= -->
+  <section id="istochniki">
+    <div class="sec-head"><h2>Источники</h2></div>
+    <p class="sec-sub">реестр ведётся в data/sources.json — эта таблица его человеческий слепок</p>
+
+    <table>
+      <thead><tr><th>Источник</th><th>Тип</th><th>Дата</th><th>Статус</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.gamesandpuzzles.org/" target="_blank" rel="noopener">Fred Horn. “The First ‘Protest’ Game Boerenschroom” — AGPI Quarterly, Vol. 8 No. 1, pp. 22–25</a> (локальные сканы у владельца)</td><td>статья, EN</td><td class="num">весна 2024</td><td><span class="st ls">база реконструкции</span></td></tr>
+        <tr><td><a href="https://nl.wikipedia.org/wiki/Boerenschroom" target="_blank" rel="noopener">Wikipedia (NL). «Boerenschroom»</a></td><td>вики, NL</td><td class="num">2026</td><td><span class="st v">проверено</span></td></tr>
+        <tr><td><a href="https://www.collectiegroningen.nl/collectie/speelkaarten-van-het-spel-boerenschroom~iydkI22BXpunpNmO2VIcjw" target="_blank" rel="noopener">Collectie Groningen. «Speelkaarten van het spel Boerenschroom»</a></td><td>музей, NL</td><td class="num">—</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td><a href="https://www.groningermuseum.nl/collectie/collectie-items/37780" target="_blank" rel="noopener">Groninger Museum, инв. 37780 — коробка игры</a></td><td>музей, NL</td><td class="num">—</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td><a href="https://commons.wikimedia.org/wiki/File:Spel_%E2%80%9CBOERENSCHROOM%E2%80%9D_in_rode_doos_acht_kaarten,_dobbelsteen_en_fiche,_objectnr_30089.JPG" target="_blank" rel="noopener">Wikimedia Commons, объект 30089 — красная коробка, 2 чёрные кости, фишка</a></td><td>Commons</td><td class="num">—</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td><a href="https://www.spellenlab.be/speldatabase/36493?q=D&amp;p=98" target="_blank" rel="noopener">Spellenlab (BE), speldatabase № 36493</a></td><td>коллекц., NL</td><td class="num">—</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td><a href="https://www.spellenlab.be/speldatabase/45235?q=Boerenschroom&amp;p=1" target="_blank" rel="noopener">Spellenlab (BE), № 45235 — Boerenschroom 1874, Koster (Lakenhal 5824)</a></td><td>коллекц., NL</td><td class="num">—</td><td><span class="st v">проверено</span></td></tr>
+        <tr><td><a href="https://www.spellenlab.be/speldatabase/44324?q=D&amp;p=102" target="_blank" rel="noopener">Spellenlab (BE), № 44324 — комплект ок. 1890, колл. Kasteelmuseum Slot Zuylen (фото Ф. Хорна)</a></td><td>коллекц., NL</td><td class="num">—</td><td><span class="st v">проверено</span></td></tr>
+        <tr><td><a href="https://www.spellenlab.be/speldatabase/44991?q=Boerenschroom&amp;p=1" target="_blank" rel="noopener">Spellenlab (BE), № 44991 — Boerenschroom 1918, J. W. Spier &amp; Söhne «Bavaria» (фото Я. ван Делдена)</a></td><td>коллекц., NL</td><td class="num">1918</td><td><span class="st v">проверено</span></td></tr>
+        <tr><td><a href="https://www.jeuxanciensdecollection.com/article-le-jeu-du-percepteur-ou-les-cauchemars-du-laboureur-115945464.html" target="_blank" rel="noopener">Jeux Anciens de Collection. «Le Jeu du Percepteur ou les cauchemars du laboureur»</a></td><td>коллекц., FR</td><td class="num">2013</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td><a href="https://www.jeuxanciensdecollection.com/pages/Les_jeux_MAUCLAIR_DACIER_MD_-4487130.html" target="_blank" rel="noopener">JAC. «Jeux M.D.» — раздел о Percepteur: 8 cartons et 8 dés</a></td><td>коллекц., FR</td><td class="num">—</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td><a href="https://www.levieuxpapier-asso.org/wp-content/uploads/2019/08/LVP-n%C2%B0-429-JUILLET-2018-TABLEAUX-ET-CARTONS-ILLUSTRE%C2%B4S.pdf" target="_blank" rel="noopener">Le Vieux Papier № 429 (2018) — A. Lion fils, рис. B. Coudert (PDF)</a></td><td>PDF, FR</td><td class="num">2018</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td>Museum De Lakenhal (Лейден), инв. 5624 — экземпляр 1854 г. (по Хорну)</td><td>музей, NL</td><td class="num">1854</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td>Vlaams Speelkaartenmuseum — военное издание Van Goederen, Кортрейк (колл. Ф. Хорна)</td><td>музей, NL</td><td class="num">1940–45</td><td><span class="st tv">проверить</span></td></tr>
+        <tr><td>Wikimedia Commons — категория «Boerenschroom (game)»</td><td>Commons</td><td class="num">—</td><td><span class="st tv">проверить</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= ПЛАН ================= -->
+  <section id="proekt">
+    <div class="sec-head"><h2>План проекта</h2></div>
+    <p class="sec-sub">от досье до симулятора на GitHub Pages</p>
+
+    <div class="plan">
+      <div class="phase done"><div class="ph">Фаза 0</div><h3>Архив</h3>
+        <p>Реестры источников и изданий, это досье. Твои архивные ссылки вплетаются
+        на ходу.</p></div>
+      <div class="phase done"><div class="ph">Фаза 1</div><h3>Реконструкция правил</h3>
+        <p>Art. 1–6 → строгие правила + псевдокод + 24 открытых вопроса
+        (docs/rules/rules.md).</p></div>
+      <div class="phase"><div class="ph">Фаза 2</div><h3>Движок правил</h3>
+        <p>Чистый JS-движок, параметризуемый изданием (Koster 1874 / Slot Zuylen
+        1890 / Spier 1918 / Horn 2024):
+        банк, аукцион, кости; hot-seat + ИИ-боты.</p></div>
+      <div class="phase"><div class="ph">Фаза 3</div><h3>Лаборатория симуляций</h3>
+        <p>Monte Carlo в Web Worker: % разорения крестьян, доходы ролей, A/B
+        чтений правил. Плюс режим Jeu du Percepteur и энциклопедия, UI EN/RU/NL.</p></div>
+      <div class="phase"><div class="ph">Фаза 4</div><h3>Досье-игра · GitHub Pages</h3>
+        <p>Интерактивное досье: экспонаты, живые кости, запуск симуляций прямо со
+        страницы. Код MIT, тексты CC BY-SA. Деплой на GitHub Pages.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p><b>Благодарности.</b> Фундамент досье — статья Фреда Хорна «The First “Protest”
+  Game Boerenschroom» (AGPI Quarterly, Vol. 8 No. 1, Spring 2024, pp. 22–25,
+  Association for Games &amp; Puzzles International); цитируется в исследовательских
+  целях. Далее: нидерландская Википедия, музейные и коллекционные базы (ссылки в
+  таблице). Локальные сканы стр. 22–25 предоставлены владельцем проекта.</p>
+  <p><b>Лицензии.</b> Код — MIT; тексты и данные — CC BY-SA 4.0; рисунки игры ≈1840 г. —
+  public domain; фотографии музеев остаются на условиях держателей.</p>
+  <p>Boerenschroom Research Dossier · v0.2 · ноябрь 2026 · <em lang="nl">“Sijmen, betaal!”</em></p>
+</footer>
+
+</body>
+</html>
