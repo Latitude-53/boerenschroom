@@ -1,9 +1,10 @@
-# Boerenschroom — ZIP-driven GitHub Pages release.
-# The repo root carries Boerenschroom_v1.4.4_clean-public.zip: the audited
-# rights-cleared export (25-photo gallery, tripwire-stamped index.html).
-# CI unpacks it, re-checks the release tripwire and publishes the entry
-# file + landing + dossier to Pages. Pages is enabled automatically on the
-# first green run — no manual settings needed.
+# Boerenschroom — SOURCE-driven GitHub Pages deployment (v3).
+# The repo carries the full audited source tree (src/, data/, docs/,
+# scripts/, landing.html, og-image.jpg). CI rebuilds the single-file site
+# with scripts/build_singlefile.py --clean — the archival mode that
+# reproduces the audited rights-cleared artifact byte-for-byte —
+# re-checks the release tripwire and publishes entry file + landing +
+# dossier to Pages. No zips, no manual uploads.
 
 name: Build & deploy to GitHub Pages
 
@@ -24,39 +25,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      ready: ${{ steps.zip.outputs.found }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Locate the release zip
-        id: zip
-        run: |
-          Z=$(ls Boerenschroom_v*.zip 2>/dev/null | head -1)
-          if [ -n "$Z" ]; then
-            echo "found=true" >> "$GITHUB_OUTPUT"
-            echo "release zip: $Z"
-          else
-            echo "found=false" >> "$GITHUB_OUTPUT"
-            echo "no Boerenschroom_v*.zip in the repo root yet - upload the clean-public zip to trigger the release"
-          fi
+      # Archival clean build: rights-cleared gallery per data/graft-queue.json.
+      # No npm/pip installs needed — the runner's python3 + node suffice.
+      # Do NOT add terser/rjsmin here: the audited artifact is the readable
+      # (unminified) build, and byte-identical reproduction is the point.
+      - name: Build the site from sources
+        run: python3 scripts/build_singlefile.py --clean
 
-      - name: Unpack the release zip
-        if: steps.zip.outputs.found == 'true'
-        run: |
-          mkdir -p src_tree
-          Z=$(ls Boerenschroom_v*.zip | head -1)
-          unzip -q "$Z" -d src_tree
-          shopt -s dotglob nullglob
-          mv src_tree/boerenschroom-public/* src_tree/
-          rmdir src_tree/boerenschroom-public
-          echo "unpacked tree:" && ls src_tree
-
-      # The zip ships the audited clean build. CI does not rebuild it -
-      # it re-checks the release tripwire and stages the verified artifact.
       - name: Verify the release tripwire
-        if: steps.zip.outputs.found == 'true'
-        working-directory: src_tree
         run: |
           test -s index.html
           grep -q "rights-cleared gallery" index.html
@@ -68,30 +47,26 @@ jobs:
           test "$B64" -ge 25
 
       - name: Stage site (entry file + landing + docs + social image)
-        if: steps.zip.outputs.found == 'true'
         run: |
           mkdir -p site
-          cp src_tree/index.html site/index.html
-          cp src_tree/landing.html site/landing.html
-          cp src_tree/og-image.jpg site/og-image.jpg
-          cp -r src_tree/docs site/docs
+          cp index.html site/index.html
+          cp landing.html site/landing.html
+          cp og-image.jpg site/og-image.jpg
+          cp -r docs site/docs
           # social scrapers want an absolute og:image
           sed -i 's|content="og-image.jpg"|content="https://latitude-53.github.io/boerenschroom/og-image.jpg"|' site/index.html
           echo "site tree:" && find site -maxdepth 2 | head -20
 
       - uses: actions/configure-pages@v5
-        if: steps.zip.outputs.found == 'true'
         with:
           enablement: true
 
       - uses: actions/upload-pages-artifact@v3
-        if: steps.zip.outputs.found == 'true'
         with:
           path: site
 
   deploy:
     needs: build
-    if: needs.build.outputs.ready == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
