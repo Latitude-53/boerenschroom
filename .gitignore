@@ -13,3 +13,9 @@ Thumbs.db
 build/
 __pycache__/
 data/graft/
+
+# built single-file artifact — produced from src/ by CI (.github/workflows/
+# pages.yml) and by scripts/build_singlefile.py; never commit, the repo root
+# stays a pure source tree. Root-anchored on purpose: src/index.html (the
+# template) must stay tracked.
+/index.html

@@ -133,9 +133,10 @@ across editions), three hall lights, evening mode, print & crop, and the
 ## Quick start
 
 **Play (online)** — **https://latitude-53.github.io/boerenschroom/** — nothing
-to install at all. Offline: download
-[`index.html`](https://github.com/Latitude-53/boerenschroom/raw/main/index.html)
-(≈ 2.2 MB — the whole app in one file) and double-click it. Everything — game,
+to install at all. Prefer a file? The single-file build (≈ 2.2 MB — the whole
+app in one HTML) is attached to the latest
+[GitHub Release](https://github.com/Latitude-53/boerenschroom/releases), or
+build it yourself from source below — double-click it, and everything — game,
 gallery, lab, saves — lives in that one file and in your browser's localStorage.
 
 **From source**
@@ -146,9 +147,9 @@ python3 scripts/build_singlefile.py --clean   # → index.html (rights-cleared)
 # or: python3 scripts/build_singlefile.py     # archival build (55 photos)
 ```
 
-**Publish on GitHub Pages** — see [Deploy](#deploy-github-pages) below: export
-the clean tree, push, done. Node test suites and the release audit gate are in
-`scripts/`.
+**Publish on GitHub Pages** — automatic: CI rebuilds the site from `src/` on
+every push and deploys it (see [Deploy](#deploy-github-pages)). Node test
+suites and the release audit gate are in `scripts/`.
 
 ## The clean build — publish first, graft the rest
 
@@ -176,7 +177,7 @@ withheld pixel** enters the public build:
 python3 scripts/audit_clean.py          # fingerprint check: 25 in, 0 leaked
 python3 scripts/graft.py status         # what waits, what unlocks it
 python3 scripts/graft.py unlock EN-B --note "e-mail from F. Horn, 20 Dec 2026"
-python3 scripts/build_singlefile.py --clean && python3 scripts/prepare_public_repo.py
+python3 scripts/build_singlefile.py --clean   # rebuild embeds the grafted group
 ```
 
 Everything about the policy, the letter map and the workflows lives in
@@ -345,10 +346,11 @@ boerenschroom/
 │                          their owners
 ├── CREDITS.md           ← per-image rights matrix for the whole 55-shot
 │                          archival corpus (the public build embeds 25 of them)
-├── index.html           ← SINGLE-FILE BUILD (≈ 2.2 MB, rights-cleared): the
-│                          whole app in one HTML — game + timeline + photo
-│                          gallery + lab. Also the GitHub Pages entry point;
-│                          works offline, double-clicks from anywhere.
+├── index.html           ← (not committed — built by CI from src/ and by
+│                          `scripts/build_singlefile.py`) the single-file
+│                          app: game + timeline + photo gallery + lab in one
+│                          ≈ 2.2 MB HTML; the GitHub Pages entry point; the
+│                          audited copy ships as a GitHub Release asset
 ├── landing.html         ← plain-HTML project landing (EN)
 ├── og-image.jpg         ← 1200×630 social preview card
 ├── data/
@@ -426,55 +428,46 @@ Code and CSS are minified; the embedded photographs are never touched
 third-party photographs and art protected until 2049 become honest dashed
 placeholders — see `docs/graft-registry.md`. `audit_clean.py` is the release
 gate: it refuses to sign off if a single withheld byte leaks into the build.
+The built `index.html` lands in the repo root and is **gitignored** — it is an
+artifact, not a source file; CI rebuilds it identically on every push.
 
 ## Deploy (GitHub Pages)
 
-The repo is static-host ready (no server, build step optional — the built
-`index.html` can also be committed directly):
+Live already: **https://latitude-53.github.io/boerenschroom/** — deployed by
+`.github/workflows/pages.yml`, which on every push to `main` (or a manual
+*Run workflow*):
 
-1. **Export the public tree first** — never push the working folder (it holds
-   the full 55-photo archival gallery, including third-party photographs):
-   ```bash
-   python3 scripts/prepare_public_repo.py      # → ../boerenschroom-public/
-   ```
-2. Create a repository on GitHub and push **that export** as its root:
-   ```bash
-   cd ../boerenschroom-public
-   git init -b main && git add -A && git commit -m "Boerenschroom v1.4.4 (clean build)"
-   git remote add origin https://github.com/Latitude-53/boerenschroom.git
-   git push -u origin main
-   ```
-   No git at hand? Open `github.com/Latitude-53/boerenschroom/upload/main` in
-   the browser and drag-and-drop the whole `boerenschroom-public` folder —
-   GitHub preserves the subpaths.
-3. Nothing to configure by hand: the first successful run of
-   `.github/workflows/pages.yml` enables Pages automatically
-   (`actions/configure-pages`, `enablement: true`). Watch it under
-   **Actions → Build & deploy to GitHub Pages**.
-4. The included workflow (`.github/workflows/pages.yml`) builds the single
-   file and publishes on every push (or run it manually via
-   *Actions → Build & deploy to GitHub Pages → Run*).
+1. rebuilds the single file straight from the source tree —
+   `python3 scripts/build_singlefile.py --clean`, the archival mode that
+   reproduces the audited rights-cleared artifact byte-for-byte (only the
+   timestamp stamp differs);
+2. re-checks the release tripwire: the `rights-cleared gallery` stamp, the
+   size gate (1–3 MB) and ≥ 25 embedded photographs;
+3. stages `index.html` + `landing.html` + `og-image.jpg` + `docs/`, rewrites
+   the relative `og:image` into the absolute Pages URL and publishes
+   (`configure-pages` → `upload-pages-artifact` → `deploy-pages`).
+
+Pages itself is enabled automatically on the first green run — nothing to
+configure by hand.
 
 - Game: `https://latitude-53.github.io/boerenschroom/` (the build IS the entry point)
 - Landing: `https://latitude-53.github.io/boerenschroom/landing.html`
 - Dossier: `https://latitude-53.github.io/boerenschroom/docs/dossier/index.html`
 
-> Alternative (zero CI): in *Settings → Pages* choose **Deploy from a
-> branch → main / (root)**. The committed `index.html` is served as-is.
-> The exported tree already contains the rights-cleared `index.html` and the
-> filtered `src/js/gallery.js`, so every rebuild inside it (CI included)
-> reproduces the clean build automatically.
-> After the site is live, replace the relative `og:image` in `src/index.html`
-> with the absolute URL `https://latitude-53.github.io/boerenschroom/og-image.jpg`
-> (Facebook requires absolute; Telegram/X resolve relative fine).
+> The deployed artifact is **rebuilt from sources, never committed**: the repo
+> root stays a clean source tree (`index.html` is gitignored), and the audited
+> build ships as a release asset on the
+> [Releases](https://github.com/Latitude-53/boerenschroom/releases) page.
+> Since every rebuild is byte-identical to the audited export, what CI deploys
+> is exactly what the release gate signed off.
 
 **Grafting consented material later** — when a rights holder replies, one
-command re-unlocks its group and the export refreshes:
+command re-unlocks its group; commit, push, and CI refreshes the site:
 
 ```bash
 python3 scripts/graft.py unlock EN-B --note "e-mail, 20 Dec 2026"
-python3 scripts/build_singlefile.py --clean
-python3 scripts/prepare_public_repo.py   # commit & push the export again
+python3 scripts/build_singlefile.py --clean   # local sanity check
+git add -A && git commit -m "graft: EN-B consented" && git push   # CI rebuilds & deploys
 ```
 
 Full walkthrough (incl. brand-new scans via `data/graft/manifest.json`):
@@ -554,7 +547,7 @@ enough). Ready-to-send courtesy letters for everyone named above:
 
 **Чистая сборка:** публичный репозиторий вшивает только снимки с ясными
 правами (25 из 55 архивных) — остальное честно помечено «фотографии удержаны
-до согласия правообладателей» и вернётся по письменным согласиям
+dо согласия правообладателей» и вернётся по письменным согласиям
 (`docs/graft-registry.md`, письма — `docs/legal/courtesy-letters.md`).
 Проверка целостности: `python3 scripts/audit_clean.py`.
 
