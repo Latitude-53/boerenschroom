@@ -1,0 +1,76 @@
+# Boerenschroom — SOURCE-driven GitHub Pages deployment (v3).
+# The repo carries the full audited source tree (src/, data/, docs/,
+# scripts/, landing.html, og-image.jpg). CI rebuilds the single-file site
+# with scripts/build_singlefile.py --clean — the archival mode that
+# reproduces the audited rights-cleared artifact byte-for-byte —
+# re-checks the release tripwire and publishes entry file + landing +
+# dossier to Pages. No zips, no manual uploads.
+
+name: Build & deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Archival clean build: rights-cleared gallery per data/graft-queue.json.
+      # No npm/pip installs needed — the runner's python3 + node suffice.
+      # Do NOT add terser/rjsmin here: the audited artifact is the readable
+      # (unminified) build, and byte-identical reproduction is the point.
+      - name: Build the site from sources
+        run: python3 scripts/build_singlefile.py --clean
+
+      - name: Verify the release tripwire
+        run: |
+          test -s index.html
+          grep -q "rights-cleared gallery" index.html
+          SIZE=$(stat -c%s index.html)
+          echo "index.html: $SIZE bytes"
+          test "$SIZE" -gt 1000000 && test "$SIZE" -lt 3000000
+          B64=$(grep -o 'data:image/[a-z]*;base64' index.html | wc -l)
+          echo "embedded images: $B64"
+          test "$B64" -ge 25
+
+      - name: Stage site (entry file + landing + docs + social image)
+        run: |
+          mkdir -p site
+          cp index.html site/index.html
+          cp landing.html site/landing.html
+          cp og-image.jpg site/og-image.jpg
+          cp -r docs site/docs
+          # social scrapers want an absolute og:image
+          sed -i 's|content="og-image.jpg"|content="https://latitude-53.github.io/boerenschroom/og-image.jpg"|' site/index.html
+          echo "site tree:" && find site -maxdepth 2 | head -20
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
